@@ -75,15 +75,6 @@ async function shot(page: Page, name: string): Promise<void> {
 }
 
 /**
- * ISO date some days from today in Thailand.
- * @param days offset in days
- * @returns "YYYY-MM-DD"
- */
-function day(days: number): string {
-  return new Date(Date.now() + 7 * 3600 * 1000 + days * 86_400_000).toISOString().slice(0, 10);
-}
-
-/**
  * Submit the form a button belongs to and wait for the redirect.
  * @param page page with the form
  * @param name visible name of the button

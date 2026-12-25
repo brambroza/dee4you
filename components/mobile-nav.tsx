@@ -23,8 +23,13 @@ export function MobileNav({ items }: { items: NavItem[] }) {
   const rest = items.slice(shown.length);
   const restCurrent = rest.some((item) => item.current);
 
-  // Going to another page closes the sheet.
-  useEffect(() => setOpen(false), [path]);
+  // Going to another page closes the sheet. Done while rendering, not in an
+  // effect, so the closed sheet is never painted open on the new page.
+  const [shownPath, setShownPath] = useState(path);
+  if (shownPath !== path) {
+    setShownPath(path);
+    setOpen(false);
+  }
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (event: KeyboardEvent): void => {

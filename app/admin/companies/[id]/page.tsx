@@ -127,7 +127,7 @@ export default async function AdminCompanyPage({
           </div>
           {!hasAdmin ? (
             <div role="alert" className="rounded-lg border border-warn bg-warn-bg px-4 py-3 text-sm text-warn">
-              บริษัทนี้ยังไม่มีแอดมินบริษัท จึงไม่มีใครจัดการกลุ่มและโควต้าได้ กด "ตั้งเป็นแอดมิน" ที่พนักงานอย่างน้อย 1 คน
+              บริษัทนี้ยังไม่มีแอดมินบริษัท จึงไม่มีใครจัดการกลุ่มและโควต้าได้ กด &quot;ตั้งเป็นแอดมิน&quot; ที่พนักงานอย่างน้อย 1 คน
             </div>
           ) : null}
           <div className="card overflow-x-auto">

@@ -1,1 +1,4 @@
-export default { plugins: { '@tailwindcss/postcss': {} } };
+/** PostCSS setup: Tailwind CSS only. */
+const config = { plugins: { '@tailwindcss/postcss': {} } };
+
+export default config;
