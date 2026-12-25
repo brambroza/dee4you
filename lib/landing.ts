@@ -22,6 +22,11 @@ export const LANDING_STEPS: { title: string; text: string }[] = [
   { title: 'รับการยืนยัน', text: 'เจ้าหน้าที่ตรวจยอดและยืนยันห้อง ติดตามสถานะและเปิดเอกสารได้จากลิงก์การจอง' },
 ];
 
+/**
+ * Built-in questions. Staff edit the real list in the back office (table
+ * faq_items, seeded with these); this copy is shown on /stay/faq only when
+ * that table cannot be read.
+ */
 export const LANDING_FAQ: { question: string; answer: string }[] = [
   {
     question: 'โรงแรมเซล หรือโรงแรมพนักงานขาย คืออะไร',

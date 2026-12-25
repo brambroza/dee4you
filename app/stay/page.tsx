@@ -58,6 +58,28 @@ interface HotelRow {
 }
 
 /**
+ * Up to three hotel photos as a loose pile beside the headline. Decorative,
+ * shown on wide screens only.
+ * @param props photo addresses of the example hotels
+ */
+function HeroPhotos({ images }: { images: string[] }) {
+  const spots = ['top-4 left-0 h-44 w-60 -rotate-6', 'top-0 right-0 h-40 w-56 rotate-3', 'bottom-0 left-24 h-44 w-64 rotate-2'];
+  if (images.length < 3) return null;
+  return (
+    <div aria-hidden="true" className="relative mt-6 hidden h-[330px] w-[440px] shrink-0 lg:block">
+      {spots.map((spot, index) => (
+        <div key={spot} data-reveal="zoom" data-reveal-delay={0.25} className={`absolute ${spot}`}>
+          <div data-float={index % 2 === 0 ? 10 : -8} className="h-full w-full overflow-hidden rounded-2xl border-4 border-white bg-tint shadow-[0_22px_40px_-22px_rgb(22_32_46/0.55)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={images[index]} alt="" className="h-full w-full object-cover" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
  * Public hotel search. Read with the service role: only active hotels with a
  * price and only the columns shown here.
  * @param props search parameters (province, district, q, in, out, guests, sort, full, page)
@@ -142,19 +164,28 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <section className="bg-sky pb-6">
-        <form method="get" action="/stay" className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 md:px-6">
+      <section className="relative overflow-hidden bg-sky pb-6">
+        {landing ? (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div data-float="18" className="absolute -top-28 right-[-60px] size-[360px] rounded-full bg-white/50 blur-3xl" />
+            <div data-float="-14" className="absolute top-44 left-[-110px] size-[300px] rounded-full bg-deep/10 blur-3xl" />
+          </div>
+        ) : null}
+        <form method="get" action="/stay" className="relative mx-auto flex max-w-[1200px] flex-col gap-3 px-4 md:px-6">
           {landing ? (
-            <div className="flex max-w-[820px] flex-col gap-2 pt-6 pb-2 md:pt-10">
-              <p className="text-sm font-semibold text-deeper">โรงแรมเซล · โรงแรมพนักงานขาย</p>
-              <h1 className="text-[30px] leading-tight font-bold md:text-[42px]">โรงแรมสำหรับเซลและพนักงานขาย จองง่าย เบิกบริษัทได้</h1>
-              <p className="text-[17px] text-soft">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
+            <div className="flex items-center justify-between gap-10">
+              <div data-reveal-group="up" className="flex max-w-[820px] flex-col gap-2 pt-6 pb-2 md:pt-10 lg:pb-6">
+                <p className="text-sm font-semibold text-deeper">โรงแรมเซล · โรงแรมพนักงานขาย</p>
+                <h1 className="text-[30px] leading-tight font-bold md:text-[42px]">โรงแรมสำหรับเซลและพนักงานขาย จองง่าย เบิกบริษัทได้</h1>
+                <p className="text-[17px] text-soft">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
+              </div>
+              <HeroPhotos images={figures.hotels.map((hotel) => hotel.image).filter((url): url is string => url !== null)} />
             </div>
           ) : (
             <h1 className="pt-2 text-2xl font-bold md:text-[28px]">ค้นหาที่พัก</h1>
           )}
-          <div className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_0.7fr_auto] lg:items-end">
-            <Field label="จังหวัด" htmlFor="province">
+          <div data-reveal={landing ? 'up' : undefined} className="card grid grid-cols-2 items-end gap-3 p-4 shadow-[0_18px_40px_-28px_rgb(22_32_46/0.45)] lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_0.7fr_auto]">
+            <Field label="จังหวัด" htmlFor="province" className="col-span-2 sm:col-span-1">
               <select id="province" name="province" defaultValue={provinceId || ''} className="input">
                 <option value="">ทุกจังหวัด</option>
                 {provinces.map((p) => (
@@ -164,7 +195,7 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
                 ))}
               </select>
             </Field>
-            <Field label="ชื่อที่พัก" htmlFor="q">
+            <Field label="ชื่อที่พัก" htmlFor="q" className="col-span-2 sm:col-span-1">
               <input id="q" name="q" type="search" defaultValue={text(params.q, 60)} className="input" />
             </Field>
             <Field label="เข้าพัก" htmlFor="in">
@@ -180,7 +211,7 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
               {landing ? 'ค้นหาโรงแรม' : 'ค้นหา'}
             </button>
             {(districts.data ?? []).length > 0 ? (
-              <div className="sm:col-span-2">
+              <div className="col-span-2">
                 <Field label="อำเภอ / เขต" htmlFor="district">
                   <select id="district" name="district" defaultValue={districtId || ''} className="input">
                     <option value="">ทุกอำเภอ</option>
@@ -193,7 +224,7 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
                 </Field>
               </div>
             ) : null}
-            <label className="flex min-h-11 items-center gap-2 text-sm sm:col-span-2">
+            <label className="col-span-2 flex min-h-11 items-center gap-2 text-sm">
               <input type="checkbox" name="full" value="1" defaultChecked={showFull} /> แสดงที่พักที่ห้องเต็มในช่วงนี้ด้วย
             </label>
           </div>
@@ -231,17 +262,17 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
         {hotels.length === 0 ? (
           <div className="card p-8 text-center text-muted">ไม่พบที่พักที่มีห้องว่างตามเงื่อนไข ลองเปลี่ยนวันที่ จังหวัด หรือลบคำค้น</div>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul data-reveal-group="up" className="flex flex-col gap-3">
             {hotels.map((hotel) => {
               const image = mediaUrl(hotel.hotel_images[0]?.path);
               const isFull = freeIds ? !freeIds.has(hotel.id) : false;
               const place = [one(hotel.district)?.name_th, one(hotel.province)?.name_th].filter(Boolean).join(' · ');
               return (
-                <li key={hotel.id} className="card flex flex-col overflow-hidden sm:flex-row">
-                  <div className="relative h-44 shrink-0 bg-tint sm:h-auto sm:min-h-40 sm:w-60">
+                <li key={hotel.id} className="card lift group flex flex-col overflow-hidden sm:flex-row">
+                  <div className="relative h-44 shrink-0 overflow-hidden bg-tint sm:h-auto sm:min-h-40 sm:w-60">
                     {image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={image} alt="" loading="lazy" className="h-full w-full object-cover sm:absolute sm:inset-0" />
+                      <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:absolute sm:inset-0" />
                     ) : (
                       <div className="flex h-full items-center justify-center text-[13px] text-muted">ไม่มีรูป</div>
                     )}

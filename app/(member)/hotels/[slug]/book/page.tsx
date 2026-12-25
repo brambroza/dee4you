@@ -92,7 +92,7 @@ export default async function BookPage({
           <p className="text-[13px] text-muted">เจ้าหน้าที่จะยืนยันกลับ แล้วสถานะจะเปลี่ยนเป็น ยืนยันแล้ว</p>
         </form>
 
-        <aside className="card flex flex-col gap-3 p-5 text-sm">
+        <aside className="card order-first flex flex-col gap-3 p-5 text-sm md:sticky md:top-4 md:order-none">
           <h2 className="text-lg font-bold">{hotel.name}</h2>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
             <dt className="text-muted">ห้อง</dt>

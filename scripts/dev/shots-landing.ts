@@ -54,18 +54,46 @@ async function main(): Promise<void> {
       check(`${width}: a description is set`, description.includes('พนักงานขาย'));
       check(`${width}: a canonical link is set`, ((await page.locator('link[rel="canonical"]').getAttribute('href')) ?? '').endsWith('/stay'));
       check(`${width}: not indexed while the switch is off`, ((await page.locator('meta[name="robots"]').getAttribute('content')) ?? '').includes('noindex'));
-      const faq = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}') as { '@type'?: string; mainEntity?: unknown[] };
-      check(`${width}: FAQ structured data is present`, faq['@type'] === 'FAQPage' && (faq.mainEntity?.length ?? 0) >= 5);
+      check(`${width}: the questions moved off the landing page`, (await page.locator('script[type="application/ld+json"]').count()) === 0 && (await page.locator('main details').count()) === 0);
+      check(`${width}: the landing page links to the questions and the contact page`, (await page.locator('main a[href="/stay/faq"]').count()) === 1 && (await page.locator('main a[href="/stay/contact"]').count()) === 1);
+      // The figure counts up from zero: read it when the animation is over.
+      await page.locator('section[aria-label="ตัวเลขของระบบ"]').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('section[aria-label="ตัวเลขของระบบ"] [data-count]:not([data-counted="done"])').length === 0);
       const figure = Number((await page.locator('section[aria-label="ตัวเลขของระบบ"] .num').first().innerText()).trim());
       check(`${width}: the hotel count is a real number (${figure})`, Number.isInteger(figure) && figure > 0);
       check(`${width}: provinces and example hotels are listed`, (await page.locator('#province-title + ul a').count()) >= 4 && (await page.locator('#hotels-title').count()) === 1);
       check(`${width}: the search form is in the hero`, await page.locator('#province').isVisible());
       check(`${width}: no sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      // Sections come in as they scroll into view: go through the page once.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 120));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(1500);
+      check(`${width}: every section is revealed`, await page.evaluate(() => [...document.querySelectorAll('[data-reveal], [data-reveal-group] > *')].every((element) => Number(getComputedStyle(element).opacity) > 0.95)));
       await audit(page, `landing at ${width}`);
       await page.screenshot({ path: join(out, `landing-${width}.png`), fullPage: true });
       if (width === 1280) {
+        await page.goto(`${base}/stay/faq`);
+        await page.locator('main').first().waitFor();
+        const faq = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}') as { '@type'?: string; mainEntity?: unknown[] };
+        check('the questions page has FAQ structured data', faq['@type'] === 'FAQPage' && (faq.mainEntity?.length ?? 0) >= 1);
+        check('the questions page has one h1 with the keywords', (await page.locator('h1').count()) === 1 && /เซล.*พนักงานขาย/.test(await page.locator('h1').innerText()));
         await page.locator('details summary').first().click();
         check('a question opens', await page.locator('details[open] p').first().isVisible());
+        // Let the entrance animation end: half-faded text fails the contrast rule.
+        await page.waitForTimeout(1500);
+        await audit(page, 'questions page');
+        await page.goto(`${base}/stay/contact`);
+        await page.locator('main').first().waitFor();
+        check('the contact page opens', (await page.locator('h1').innerText()).trim() === 'ติดต่อเรา');
+        await page.waitForTimeout(1500);
+        await audit(page, 'contact page');
+        await page.goto(`${base}/stay`);
+        await page.locator('main').first().waitFor();
         await Promise.all([page.waitForURL(/province=\d+/), page.locator('#province-title + ul a').first().click()]);
         await page.locator('main').first().waitFor();
         check('a province link opens search results', (await page.locator('h1').innerText()).trim() === 'ค้นหาที่พัก' && (await page.getByText(/^พบ/).count()) > 0);

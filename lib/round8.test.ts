@@ -86,10 +86,10 @@ describe('robots.txt, sitemap and descriptions', () => {
     expect(sitemapEntries(false, 'https://example.com', hotels)).toEqual([]);
     expect(sitemapEntries(true, null, hotels)).toEqual([]);
     const pages = sitemapEntries(true, 'https://example.com', hotels);
-    expect(pages.map((page) => page.url)).toEqual(['https://example.com/stay', 'https://example.com/stay/baan-suan', 'https://example.com/stay/no-date', 'https://example.com/stay/bad-date', 'https://example.com/stay/home.at']);
-    expect(pages[1]?.lastModified).toEqual(new Date('2026-12-01T03:00:00Z'));
-    expect(pages[2]?.lastModified).toBeUndefined();
-    expect(pages[3]?.lastModified).toBeUndefined();
+    expect(pages.map((page) => page.url)).toEqual(['https://example.com/stay', 'https://example.com/stay/faq', 'https://example.com/stay/contact', 'https://example.com/stay/baan-suan', 'https://example.com/stay/no-date', 'https://example.com/stay/bad-date', 'https://example.com/stay/home.at']);
+    expect(pages[3]?.lastModified).toEqual(new Date('2026-12-01T03:00:00Z'));
+    expect(pages[4]?.lastModified).toBeUndefined();
+    expect(pages[5]?.lastModified).toBeUndefined();
   });
   it('makes a plain description from stored text', async () => {
     const { plainDescription } = await import('./seo');

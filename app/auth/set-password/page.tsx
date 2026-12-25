@@ -1,3 +1,4 @@
+import { SiteFooter } from '@/components/site-footer';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
@@ -21,13 +22,13 @@ export default async function SetPasswordPage({ searchParams }: { searchParams: 
   if (!data.user) redirect('/login?error=auth/invalid-link');
   const forced = mustChangePassword(data.user);
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <header className="bg-sky">
         <div className="mx-auto flex max-w-[1120px] px-6 py-3">
           <Brand />
         </div>
       </header>
-      <main className="mx-auto flex max-w-[420px] flex-col gap-6 px-6 py-12">
+      <main className="mx-auto flex w-full min-w-0 max-w-[420px] grow flex-col gap-6 px-6 py-12">
         <div>
           <h1 className="text-[28px] leading-tight font-bold">{forced ? 'ตั้งรหัสผ่านใหม่ก่อนใช้งาน' : 'ตั้งรหัสผ่าน'}</h1>
           <p className="text-sm text-muted">{data.user.email}</p>
@@ -55,6 +56,7 @@ export default async function SetPasswordPage({ searchParams }: { searchParams: 
           </form>
         ) : null}
       </main>
+      <SiteFooter />
     </div>
   );
 }

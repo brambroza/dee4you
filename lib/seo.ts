@@ -55,7 +55,11 @@ export function robotsRules(indexable: boolean, origin: string | null): Metadata
  */
 export function sitemapEntries(indexable: boolean, origin: string | null, hotels: { slug: string; updated_at: string | null }[]): MetadataRoute.Sitemap {
   if (!indexable || !origin) return [];
-  const pages: MetadataRoute.Sitemap = [{ url: `${origin}/stay`, changeFrequency: 'daily', priority: 1 }];
+  const pages: MetadataRoute.Sitemap = [
+    { url: `${origin}/stay`, changeFrequency: 'daily', priority: 1 },
+    { url: `${origin}/stay/faq`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${origin}/stay/contact`, changeFrequency: 'monthly', priority: 0.4 },
+  ];
   for (const hotel of hotels) {
     if (!isHotelSlug(hotel.slug)) continue;
     const changed = hotel.updated_at ? new Date(hotel.updated_at) : null;

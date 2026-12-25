@@ -107,8 +107,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <section className="bg-sky pb-6">
         <form method="get" action="/" className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 md:px-6">
           <h1 className="pt-2 text-2xl font-bold md:text-[28px]">ค้นหาที่พัก</h1>
-          <div className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_0.7fr_auto] lg:items-end">
-            <Field label="จังหวัด" htmlFor="province">
+          <div className="card grid grid-cols-2 items-end gap-3 p-4 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_0.7fr_auto]">
+            <Field label="จังหวัด" htmlFor="province" className="col-span-2 sm:col-span-1">
               <select id="province" name="province" defaultValue={provinceId || ''} className="input">
                 <option value="">{allowed ? 'ทุกจังหวัดที่ได้รับอนุญาต' : 'ทุกจังหวัด'}</option>
                 {provinceOptions.map((p) => (
@@ -118,7 +118,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 ))}
               </select>
             </Field>
-            <Field label="ชื่อที่พัก" htmlFor="q">
+            <Field label="ชื่อที่พัก" htmlFor="q" className="col-span-2 sm:col-span-1">
               <input id="q" name="q" type="search" defaultValue={text(params.q, 60)} placeholder="เช่น ละมัย" className="input" />
             </Field>
             <Field label="เข้าพัก" htmlFor="in">
@@ -134,7 +134,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               ค้นหา
             </button>
             {(districts.data ?? []).length > 0 ? (
-              <div className="sm:col-span-2">
+              <div className="col-span-2">
                 <Field label="อำเภอ / เขต" htmlFor="district">
                   <select id="district" name="district" defaultValue={districtId || ''} className="input">
                     <option value="">ทุกอำเภอ</option>
@@ -147,11 +147,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 </Field>
               </div>
             ) : null}
-            <label className="flex min-h-11 items-center gap-2 text-sm sm:col-span-2">
+            <label className="col-span-2 flex min-h-11 items-center gap-2 text-sm">
               <input type="checkbox" name="quota" value="1" defaultChecked={inQuotaOnly} /> แสดงเฉพาะที่อยู่ในโควต้าต่อคืน
               {quota ? <span className="num text-muted">({baht(quota.per_night)} บาท)</span> : null}
             </label>
-            <label className="flex min-h-11 items-center gap-2 text-sm sm:col-span-2">
+            <label className="col-span-2 flex min-h-11 items-center gap-2 text-sm">
               <input type="checkbox" name="full" value="1" defaultChecked={showFull} /> แสดงที่พักที่ห้องเต็มในช่วงนี้ด้วย
             </label>
           </div>

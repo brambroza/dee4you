@@ -1,6 +1,12 @@
 /** Name of the product, read out where the logo is shown. */
 export const BRAND_NAME = 'Hotel Fleet Card';
 
+/** Company that runs the service, in Thai. */
+export const COMPANY_NAME_TH = 'บริษัท โฮเทล ฟลีท การ์ด จำกัด';
+
+/** Company that runs the service, in English. */
+export const COMPANY_NAME_EN = 'HOTEL FLEET CARD COMPANY LIMITED';
+
 /**
  * The Hotel Fleet Card logo of the old site, on a transparent background.
  * With `compact` only the square mark is shown from medium up to extra-large

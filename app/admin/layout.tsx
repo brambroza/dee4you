@@ -1,17 +1,20 @@
+import { SiteFooter } from '@/components/site-footer';
 import type { ReactNode } from 'react';
 import { Nav } from '@/components/nav';
 import { requireStaff } from '@/lib/auth';
 import { loadInbox } from '@/lib/inbox';
+import { avatarUrl } from '@/lib/profile';
+import { loadProfile } from '@/lib/queries';
 
 /**
  * Layout of the system back office.
  * @param props page content
  */
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  const { email, supabase } = await requireStaff();
-  const inbox = await loadInbox(supabase, 'staff');
+  const { email, supabase, userId } = await requireStaff();
+  const [inbox, profile] = await Promise.all([loadInbox(supabase, 'staff'), loadProfile(supabase, userId)]);
   return (
-    <div className="min-h-screen pb-[76px] md:pb-0">
+    <div className="flex min-h-screen flex-col pb-[calc(92px+env(safe-area-inset-bottom))] md:pb-0">
       <Nav
         home="/admin"
         badge="หลังบ้าน"
@@ -25,12 +28,15 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           { href: '/admin/payment', label: 'รับชำระ', icon: 'wallet', match: ['/admin/payment'] },
           { href: '/admin/tax', label: 'ใบกำกับภาษี', icon: 'receipt', match: ['/admin/tax'] },
           { href: '/admin/notifications', label: 'แจ้งเตือน', icon: 'bell', match: ['/admin/notifications'] },
+          { href: '/admin/content', label: 'เนื้อหาเว็บ', icon: 'page', match: ['/admin/content'] },
         ]}
         name="เจ้าหน้าที่ระบบ"
         detail={email}
+        avatar={avatarUrl(profile.avatar_path)}
         inbox={{ audience: 'staff', initial: inbox }}
       />
-      {children}
+      <div className="min-w-0 grow">{children}</div>
+      <SiteFooter />
     </div>
   );
 }

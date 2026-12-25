@@ -52,11 +52,11 @@ export function Notice({ ok, error }: { ok?: string; error?: string }) {
 
 /**
  * Form field with a visible label.
- * @param props label text, id of the control and the control itself
+ * @param props label text, id of the control, the control itself, an optional hint and classes for the wrapper (for example a grid span)
  */
-export function Field({ label, htmlFor, children, hint }: { label: string; htmlFor: string; children: ReactNode; hint?: string }) {
+export function Field({ label, htmlFor, children, hint, className }: { label: string; htmlFor: string; children: ReactNode; hint?: string; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={htmlFor} className="label">
         {label}
       </label>
@@ -125,18 +125,18 @@ export function Pagination({
 }
 
 /**
- * Tab-like links where one is current.
+ * Tab-like links where one is current. They scroll sideways when they do not fit.
  * @param props items with label, link and whether it is current
  */
 export function Segments({ items }: { items: { label: string; href: string; current: boolean }[] }) {
   return (
-    <div className="flex gap-1 rounded-[10px] bg-[#e4e8f0] p-1">
+    <div className="flex max-w-full gap-1 overflow-x-auto rounded-[10px] bg-[#e4e8f0] p-1">
       {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
           aria-current={item.current ? 'page' : undefined}
-          className={`inline-flex min-h-10 items-center rounded-[7px] px-4 text-sm ${item.current ? 'bg-white font-semibold text-ink' : 'text-muted hover:text-ink'}`}
+          className={`inline-flex min-h-10 shrink-0 items-center rounded-[7px] px-4 text-sm whitespace-nowrap ${item.current ? 'bg-white font-semibold text-ink' : 'text-muted hover:text-ink'}`}
         >
           {item.label}
         </Link>

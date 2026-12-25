@@ -30,6 +30,11 @@ body {
 }
 
 @layer base {
+  /* A wide child (a table that scrolls sideways) must not widen its column and the page. */
+  main :where(section, form, div, ul, ol, li, article, aside) { min-width: 0; }
+  /* Screen-reader-only text is absolutely placed: without this it escapes a
+     sideways scroller and widens the whole page. */
+  .overflow-x-auto { position: relative; }
   a { color: var(--color-deep); }
   a:hover { color: var(--color-deeper); }
 }
@@ -53,10 +58,44 @@ body {
   .tbl thead th { @apply text-xs font-medium text-muted; }
   .tbl tbody th { @apply font-normal; }
   .num { font-variant-numeric: tabular-nums; }
+  /* List table that turns into one block per row on phones: the head is kept
+     for screen readers, each cell shows its column name from data-label. */
+  @media (width < 48rem) {
+    .tbl-cards, .tbl-cards tbody { display: block; }
+    .tbl-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* A hidden label inside the hidden header would otherwise sit outside it and widen the page. */
+    .tbl-cards thead .sr-only { position: static; }
+    .tbl-cards tbody tr { display: block; border-bottom: 1px solid var(--color-line); padding: 12px 16px; }
+    .tbl-cards tbody tr:last-child { border-bottom: 0; }
+    .tbl-cards tbody th { display: block; border: 0; padding: 0 0 4px; font-size: 15px; font-weight: 600; white-space: normal; }
+    .tbl-cards tbody td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border: 0; padding: 3px 0; text-align: right; }
+    .tbl-cards tbody td::before { content: attr(data-label); flex-shrink: 0; color: var(--color-muted); font-size: 13px; text-align: left; white-space: nowrap; }
+    .tbl-cards tbody td[data-label=""] { justify-content: flex-start; padding-top: 8px; text-align: left; }
+    .tbl-cards tbody td[data-label=""]::before { content: none; }
+    .tbl-cards tbody td[data-label=""] > * { flex: 1; }
+    .tbl-cards tbody td:empty { display: none; }
+  }
+  /* Card that rises a little under the pointer. */
+  .lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgb(22 32 46 / 0.32); }
+}
+
+/* Elements that GSAP reveals start hidden, so they do not flash before the
+   script runs. components/motion.tsx marks them with data-revealed. */
+/* Elements that slide in from the side must not widen the page. */
+.motion { overflow-x: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal]:not([data-revealed]),
+  .motion [data-reveal-group]:not([data-revealed]) > * { opacity: 0; }
 }
 
 @media print {
   body { background: #fff; font-size: 12pt; }
   .card { border-color: #999; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
+  [data-reveal], [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
 }

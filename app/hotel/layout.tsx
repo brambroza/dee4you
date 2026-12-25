@@ -1,16 +1,19 @@
+import { SiteFooter } from '@/components/site-footer';
 import type { ReactNode } from 'react';
 import { Nav } from '@/components/nav';
 import { requireHotelUser } from '@/lib/auth';
+import { avatarUrl } from '@/lib/profile';
+import { loadProfile } from '@/lib/queries';
 
 /**
  * Layout of the area where a hotel keys its costs, closes rooms and sees its bookings.
  * @param props page content
  */
 export default async function HotelLayout({ children }: { children: ReactNode }) {
-  const { supabase, hotelUser } = await requireHotelUser();
-  const { data: hotel } = await supabase.from('hotels').select('name').eq('id', hotelUser.hotel_id).maybeSingle();
+  const { supabase, hotelUser, userId } = await requireHotelUser();
+  const [{ data: hotel }, profile] = await Promise.all([supabase.from('hotels').select('name').eq('id', hotelUser.hotel_id).maybeSingle(), loadProfile(supabase, userId)]);
   return (
-    <div className="min-h-screen pb-[76px] md:pb-0">
+    <div className="flex min-h-screen flex-col pb-[calc(92px+env(safe-area-inset-bottom))] md:pb-0">
       <Nav
         home="/hotel"
         badge="โรงแรม"
@@ -20,8 +23,10 @@ export default async function HotelLayout({ children }: { children: ReactNode })
         ]}
         name={hotelUser.name || hotelUser.email}
         detail={String(hotel?.name ?? '')}
+        avatar={avatarUrl(profile.avatar_path)}
       />
-      {children}
+      <div className="min-w-0 grow">{children}</div>
+      <SiteFooter />
     </div>
   );
 }

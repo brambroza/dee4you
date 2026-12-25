@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { baht } from '@/lib/format';
+import { initialOf } from '@/lib/profile';
 import type { Audience, Inbox } from '@/lib/inbox-text';
 import { Brand } from './brand';
 import { InboxBell } from './inbox-bell';
@@ -18,13 +19,14 @@ export interface NavItem {
  * Pastel top bar in one row: brand, the menu as pills (they scroll sideways
  * when they do not fit) and the signed-in user. On small screens the menu
  * moves to a bar at the bottom.
- * @param props navigation items, who is signed in, optional quota, badge and notifications for the bell
+ * @param props navigation items, who is signed in, optional profile picture address, quota, badge and notifications for the bell
  */
 export function SiteHeader({
   home,
   items,
   name,
   detail,
+  avatar,
   remaining,
   badge,
   inbox,
@@ -33,12 +35,13 @@ export function SiteHeader({
   items: NavItem[];
   name: string;
   detail: string;
+  avatar?: string | null;
   remaining?: number | null;
   badge?: string;
   inbox?: { audience: Audience; initial: Inbox };
 }) {
   // A Thai name may start with a vowel sign written before its consonant: show the consonant.
-  const initial = (name.trim().replace(/^[เแโใไ]+/, '')[0] ?? name.trim()[0] ?? '?').toUpperCase();
+  const initial = initialOf(name);
   // Many entries (the back office): keep everything on one row by showing the account as its initial only.
   const compact = items.length > 5;
   return (
@@ -73,9 +76,14 @@ export function SiteHeader({
             ) : null}
             {inbox ? <InboxBell audience={inbox.audience} initial={inbox.initial} /> : null}
             <Link href="/account" title={`บัญชีของฉัน: ${name} ${detail}`.trim()} className={`flex min-h-11 items-center gap-2 rounded-full p-1 text-ink hover:bg-white/60 hover:text-ink ${compact ? '' : 'xl:pr-3'}`}>
-              <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-bold text-deep ring-1 ring-deep/15">
-                {initial}
-              </span>
+              {avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={avatar} alt="" width={36} height={36} className="size-9 shrink-0 rounded-full object-cover ring-1 ring-deep/15" />
+              ) : (
+                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-bold text-deep ring-1 ring-deep/15">
+                  {initial}
+                </span>
+              )}
               <span className={compact ? 'sr-only' : 'sr-only xl:not-sr-only xl:flex xl:max-w-[12rem] xl:flex-col xl:text-[13px] xl:leading-tight'}>
                 <span className="sr-only">บัญชีของฉัน: </span>
                 <span className="truncate font-semibold">{name}</span> <span className="truncate text-soft">{detail}</span>

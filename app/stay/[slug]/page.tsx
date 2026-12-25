@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { HotelGallery, PhotoButton } from '@/components/hotel-gallery';
 import { Chip, Field } from '@/components/ui';
 import { baht, bangkokToday, mediaUrl, thaiDate } from '@/lib/format';
 import { isIndexable } from '@/lib/landing';
@@ -82,7 +83,6 @@ export default async function PublicHotelPage({ params, searchParams }: { params
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((image) => mediaUrl(image.path))
     .filter((url): url is string => url !== null);
-  const images = allImages.slice(0, allImages.length >= 5 ? 5 : allImages.length >= 3 ? 3 : 1);
   const amenities = (hotel.hotel_amenities as unknown as { amenities: { id: number; name_th: string; sort_order: number } | { id: number; name_th: string; sort_order: number }[] | null }[])
     .map((row) => one(row.amenities))
     .filter((a): a is { id: number; name_th: string; sort_order: number } => a !== null)
@@ -95,42 +95,14 @@ export default async function PublicHotelPage({ params, searchParams }: { params
       <nav aria-label="เส้นทาง" className="text-sm">
         <Link href={`/stay${stayQuery}`}>← กลับไปผลการค้นหา</Link>
       </nav>
-      {images.length > 0 ? (
-        <div className={`grid h-56 gap-2 overflow-hidden rounded-xl md:h-80 ${images.length > 1 ? 'md:grid-cols-[2fr_1fr_1fr]' : ''} md:grid-rows-2`}>
-          {images.map((url, index) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={url}
-              src={url}
-              alt={`รูปที่ ${index + 1} ของ ${hotel.name}`}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              className={`h-full w-full object-cover ${index === 0 ? 'md:row-span-2' : `hidden md:block ${images.length === 3 ? 'md:row-span-2' : ''}`}`}
-            />
-          ))}
-        </div>
-      ) : null}
-      {allImages.length > images.length ? (
-        <details className="card -mt-3 p-4">
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-deep">ดูรูปทั้งหมด ({allImages.length})</summary>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-            {allImages.map((url, index) => (
-              <li key={url}>
-                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`เปิดรูปที่ ${index + 1} ขนาดเต็ม`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt={`รูปที่ ${index + 1} ของ ${hotel.name}`} loading="lazy" className="aspect-[4/3] w-full rounded-lg bg-tint object-cover" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      <HotelGallery images={allImages} name={hotel.name} />
 
-      <div className="card flex flex-col gap-2 p-5">
+      <div data-reveal className="card flex flex-col gap-2 p-5">
         <h1 className="text-[28px] leading-tight font-bold">{hotel.name}</h1>
         <div className="text-sm text-muted">{place || 'ไม่ระบุที่ตั้ง'}</div>
         <div className="flex flex-wrap gap-1.5">
           {hotel.lat !== null && hotel.lng !== null ? (
-            <a className="chip bg-tint text-deeper underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.lat},${hotel.lng}`)}`} target="_blank" rel="noopener noreferrer">
+            <a className="chip inline-flex min-h-9 items-center bg-tint text-deeper underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.lat},${hotel.lng}`)}`} target="_blank" rel="noopener noreferrer">
               เปิดแผนที่
             </a>
           ) : null}
@@ -147,7 +119,7 @@ export default async function PublicHotelPage({ params, searchParams }: { params
         ) : null}
       </div>
 
-      <form method="get" className="card grid gap-3 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <form method="get" data-reveal className="card grid grid-cols-2 items-end gap-3 p-4 sm:grid-cols-[1fr_1fr_auto]">
         <Field label="เข้าพัก" htmlFor="in">
           <input id="in" name="in" type="date" defaultValue={stay.checkIn} min={bangkokToday()} className="input" />
         </Field>
@@ -155,12 +127,12 @@ export default async function PublicHotelPage({ params, searchParams }: { params
           <input id="out" name="out" type="date" defaultValue={stay.checkOut} min={bangkokToday()} className="input" />
         </Field>
         <input type="hidden" name="guests" value={stay.guests} />
-        <button type="submit" className="btn-outline h-11">
+        <button type="submit" className="btn-outline col-span-2 h-11 sm:col-span-1">
           เปลี่ยนวันที่
         </button>
       </form>
 
-      <section aria-labelledby="rooms" className="flex flex-col gap-3">
+      <section aria-labelledby="rooms" data-reveal-group="up" className="flex flex-col gap-3">
         <h2 id="rooms" className="text-xl font-bold">
           เลือกห้องพัก{' '}
           <span className="text-sm font-normal text-muted">
@@ -175,14 +147,9 @@ export default async function PublicHotelPage({ params, searchParams }: { params
           const roomImages = [...room.room_images].sort((a, b) => a.sort_order - b.sort_order).map((item) => mediaUrl(item.path)).filter((url): url is string => url !== null);
           const reason = price === null ? 'ยังไม่ได้กำหนดราคา' : left < 1 ? 'ห้องเต็มในช่วงวันที่เลือก' : !open ? 'ยังไม่เปิดรับจองออนไลน์' : null;
           return (
-            <article key={room.id} className="card flex flex-col overflow-hidden sm:flex-row">
-              <div className="relative h-40 shrink-0 bg-tint sm:h-auto sm:min-h-44 sm:w-52">
-                {roomImages[0] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={roomImages[0]} alt="" loading="lazy" className="h-full w-full object-cover sm:absolute sm:inset-0" />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-[13px] text-muted">ไม่มีรูป</div>
-                )}
+            <article key={room.id} className="card lift flex flex-col overflow-hidden sm:flex-row">
+              <div className="relative h-44 shrink-0 bg-tint sm:h-auto sm:min-h-44 sm:w-56">
+                <PhotoButton images={roomImages} name={`${room.name} · ${hotel.name}`} />
               </div>
               <div className="flex grow flex-col gap-1.5 p-4">
                 <h3 className="text-lg font-bold">{room.name}</h3>

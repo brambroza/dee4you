@@ -31,7 +31,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
       </PageHeader>
       <Notice ok={text(params.ok)} error={text(params.error)} />
       <div className="card overflow-x-auto">
-        <table className="tbl min-w-[640px]">
+        <table className="tbl tbl-cards md:min-w-[640px]">
           <thead>
             <tr>
               <th scope="col">บริษัท</th>
@@ -47,10 +47,10 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                 <th scope="row">
                   <Link href={`/admin/companies/${company.id}`}>{company.name}</Link>
                 </th>
-                <td>{company.phone ?? '-'}</td>
-                <td className="num text-right!">{company.members[0]?.count ?? 0}</td>
-                <td className="num text-right!">{company.groups[0]?.count ?? 0}</td>
-                <td>{company.is_active ? <Chip tone="ok">ใช้งาน</Chip> : <Chip tone="off">ปิด</Chip>}</td>
+                <td data-label="โทร">{company.phone ?? '-'}</td>
+                <td data-label="พนักงาน" className="num text-right!">{company.members[0]?.count ?? 0}</td>
+                <td data-label="กลุ่ม" className="num text-right!">{company.groups[0]?.count ?? 0}</td>
+                <td data-label="สถานะ">{company.is_active ? <Chip tone="ok">ใช้งาน</Chip> : <Chip tone="off">ปิด</Chip>}</td>
               </tr>
             ))}
           </tbody>

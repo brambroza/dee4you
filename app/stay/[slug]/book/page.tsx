@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Captcha, Honeypot } from '@/components/captcha';
+import { PhotoButton } from '@/components/hotel-gallery';
 import { SubmitButton } from '@/components/submit-button';
 import { Field, Notice } from '@/components/ui';
 import { captchaSiteKey } from '@/lib/captcha';
-import { thaiDate } from '@/lib/format';
+import { mediaUrl, thaiDate } from '@/lib/format';
 import { HONEYPOT_FIELD } from '@/lib/guard';
 import { int, parseStay, queryString, text, type ParamValue } from '@/lib/params';
 import { PriceSummary } from '@/components/price-summary';
@@ -29,11 +30,11 @@ export default async function PublicBookPage({ params, searchParams }: { params:
   const stay = parseStay(query);
   const roomId = int(query.room, 0, 0, 2_000_000_000);
   const units = int(query.units, 1, 1, 5);
-  const { data: hotel } = await admin.from('hotels').select('id, slug, name').eq('slug', slug.toLowerCase()).eq('is_active', true).maybeSingle();
+  const { data: hotel } = await admin.from('hotels').select('id, slug, name, hotel_images(path, sort_order)').eq('slug', slug.toLowerCase()).eq('is_active', true).maybeSingle();
   if (!hotel || !roomId) notFound();
   const typed = text(query.coupon, 20).toUpperCase();
   const [roomResult, offersResult, settings, quoteResult] = await Promise.all([
-    admin.from('rooms').select('id, name, max_adults, max_children').eq('id', roomId).eq('hotel_id', hotel.id).eq('is_active', true).maybeSingle(),
+    admin.from('rooms').select('id, name, max_adults, max_children, room_images(path, sort_order)').eq('id', roomId).eq('hotel_id', hotel.id).eq('is_active', true).maybeSingle(),
     admin.rpc('public_room_offers', { p_hotel_id: hotel.id, p_check_in: stay.checkIn, p_check_out: stay.checkOut }),
     admin.from('payment_settings').select('promptpay_id, pay_minutes').maybeSingle(),
     admin.rpc('public_stay_quote', { p_room_id: roomId, p_check_in: stay.checkIn, p_check_out: stay.checkOut, p_units: units, p_coupon: couponCode(typed) || null }),
@@ -41,6 +42,14 @@ export default async function PublicBookPage({ params, searchParams }: { params:
   const room = roomResult.data;
   if (!room) notFound();
   const offer = ((offersResult.data ?? []) as { room_id: number; stay_price: number | null; units_left: number | null }[]).find((o) => Number(o.room_id) === room.id);
+  // Photos beside the summary: those of the room, or of the hotel when the room has none.
+  const photosOf = (rows: unknown): string[] =>
+    [...((rows ?? []) as { path: string; sort_order: number }[])]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((row) => mediaUrl(row.path))
+      .filter((url): url is string => url !== null);
+  const roomPhotos = photosOf(room.room_images);
+  const photos = roomPhotos.length > 0 ? roomPhotos : photosOf(hotel.hotel_images);
   const { quote } = parseQuote(quoteResult.data);
   if (quote && typed && !couponCode(typed)) quote.couponError = 'coupon/not-found';
   const total = quote?.total ?? 0;
@@ -56,7 +65,9 @@ export default async function PublicBookPage({ params, searchParams }: { params:
       <nav aria-label="เส้นทาง" className="text-sm">
         <Link href={backHref}>← กลับไปเลือกห้อง</Link>
       </nav>
-      <h1 className="text-[28px] leading-tight font-bold">กรอกข้อมูลการจอง</h1>
+      <h1 data-reveal className="text-[28px] leading-tight font-bold">
+        กรอกข้อมูลการจอง
+      </h1>
       <Notice error={text(query.error)} />
       {!available ? (
         <div role="alert" className="rounded-lg border border-warn bg-warn-bg px-4 py-3 text-sm text-warn">
@@ -64,7 +75,7 @@ export default async function PublicBookPage({ params, searchParams }: { params:
         </div>
       ) : null}
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-start">
-        <form action={createPublicBooking} className="card relative flex flex-col gap-4 p-5">
+        <form action={createPublicBooking} data-reveal="left" className="card relative flex flex-col gap-4 p-5">
           <input type="hidden" name="slug" value={hotel.slug} />
           <input type="hidden" name="room_id" value={room.id} />
           <input type="hidden" name="check_in" value={stay.checkIn} />
@@ -126,7 +137,12 @@ export default async function PublicBookPage({ params, searchParams }: { params:
           <p className="text-[13px] text-muted">ระบบจะกันห้องไว้ {minutes} นาทีเพื่อรอการชำระเงินผ่าน PromptPay ไม่ต้องสมัครสมาชิก</p>
         </form>
 
-        <aside className="card flex flex-col gap-3 p-5 text-sm">
+        <aside data-reveal="right" data-reveal-delay={0.1} className="card order-first flex flex-col gap-3 overflow-hidden p-5 text-sm md:sticky md:top-4 md:order-none">
+          {photos.length > 0 ? (
+            <div className="relative -mx-5 -mt-5 mb-1 h-44 bg-tint">
+              <PhotoButton images={photos} name={`${room.name} · ${hotel.name}`} />
+            </div>
+          ) : null}
           <h2 className="text-lg font-bold">{hotel.name}</h2>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
             <dt className="text-muted">ห้อง</dt>

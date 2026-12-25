@@ -140,7 +140,7 @@ export default async function AdminHome() {
           <div className="card p-8 text-center text-muted">เดือนนี้ยังไม่มีการจอง</div>
         ) : (
           <div className="card overflow-x-auto">
-            <table className="tbl min-w-[640px]">
+            <table className="tbl tbl-cards md:min-w-[640px]">
               <thead>
                 <tr>
                   <th scope="col" className="w-[34%]">บริษัท</th>
@@ -157,9 +157,9 @@ export default async function AdminHome() {
                     <th scope="row">
                       <Link href={`/admin/bookings${queryString({ tab: 'all', company: row.company_id })}`}>{row.company_name}</Link>
                     </th>
-                    <td className="num text-right!">{baht(row.bookings)}</td>
-                    <td className="num text-right!">{baht(row.amount)}</td>
-                    <td aria-hidden="true">
+                    <td data-label="รายการ" className="num text-right!">{baht(row.bookings)}</td>
+                    <td data-label="ยอดที่คิด (บาท)" className="num text-right!">{baht(row.amount)}</td>
+                    <td data-label="" aria-hidden="true">
                       <div className="h-2.5 rounded-full bg-tint">
                         <div className="h-2.5 rounded-full bg-deep" style={{ width: `${Math.max(2, Math.round((row.amount / top) * 100))}%` }} />
                       </div>

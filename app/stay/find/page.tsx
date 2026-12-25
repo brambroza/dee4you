@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'ตรวจสอบการจอ
 export default async function FindBookingPage({ searchParams }: { searchParams: Promise<Record<string, ParamValue>> }) {
   const query = await searchParams;
   return (
-    <main className="mx-auto flex max-w-[520px] flex-col gap-6 px-4 py-8 md:px-6">
+    <main data-reveal-group="up" className="mx-auto flex max-w-[520px] flex-col gap-6 px-4 py-8 md:px-6">
       <div>
         <h1 className="text-[28px] leading-tight font-bold">ตรวจสอบการจอง</h1>
         <p className="text-sm text-muted">สำหรับการจองแบบไม่ได้เข้าสู่ระบบ ใช้ดูสถานะ ชำระเงิน หรือแนบสลิป</p>

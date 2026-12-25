@@ -1,3 +1,4 @@
+import { SiteFooter } from '@/components/site-footer';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { SubmitButton } from '@/components/submit-button';
@@ -19,13 +20,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const saved = emailSchema.safeParse({ email: (await cookies()).get(EMAIL_COOKIE)?.value });
   const savedEmail = saved.success ? saved.data.email : '';
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <header className="bg-sky">
         <div className="mx-auto flex max-w-[1120px] px-6 py-3">
           <Brand />
         </div>
       </header>
-      <main className="mx-auto flex max-w-[420px] flex-col gap-6 px-6 py-12">
+      <main className="mx-auto flex w-full min-w-0 max-w-[420px] grow flex-col gap-6 px-6 py-12">
         <div>
           <h1 className="text-[28px] leading-tight font-bold">เข้าสู่ระบบ</h1>
           <p className="text-sm text-muted">ระบบจองห้องพักสำหรับองค์กร</p>
@@ -59,6 +60,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </form>
         </details>
       </main>
+      <SiteFooter />
     </div>
   );
 }

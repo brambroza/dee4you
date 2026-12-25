@@ -80,7 +80,7 @@ export default async function AdminHotelsPage({ searchParams }: { searchParams: 
         พบ <span className="num font-semibold text-ink">{list.count ?? 0}</span> โรงแรม
       </p>
       <div className="card overflow-x-auto">
-        <table className="tbl min-w-[760px]">
+        <table className="tbl tbl-cards md:min-w-[760px]">
           <thead>
             <tr>
               <th scope="col">โรงแรม</th>
@@ -97,11 +97,11 @@ export default async function AdminHotelsPage({ searchParams }: { searchParams: 
                 <th scope="row">
                   <Link href={`/admin/hotels/${hotel.id}`}>{hotel.name}</Link>
                 </th>
-                <td>{one(hotel.province)?.name_th ?? '-'}</td>
-                <td className="num text-right!">{hotel.rooms[0]?.count ?? 0}</td>
-                <td className="num text-right!">{hotel.hotel_images[0]?.count ?? 0}</td>
-                <td className="num text-right!">{baht(hotel.price_start)}</td>
-                <td>{hotel.is_active ? <Chip tone="ok">เปิดขาย</Chip> : <Chip tone="off">ปิด</Chip>}</td>
+                <td data-label="จังหวัด">{one(hotel.province)?.name_th ?? '-'}</td>
+                <td data-label="ห้อง" className="num text-right!">{hotel.rooms[0]?.count ?? 0}</td>
+                <td data-label="รูป" className="num text-right!">{hotel.hotel_images[0]?.count ?? 0}</td>
+                <td data-label="เริ่มต้น (บาท)" className="num text-right!">{baht(hotel.price_start)}</td>
+                <td data-label="สถานะ">{hotel.is_active ? <Chip tone="ok">เปิดขาย</Chip> : <Chip tone="off">ปิด</Chip>}</td>
               </tr>
             ))}
           </tbody>

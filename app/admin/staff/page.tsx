@@ -24,7 +24,7 @@ export default async function AdminStaffPage({ searchParams }: { searchParams: P
       <PageHeader title="เจ้าหน้าที่" subtitle="ผู้ที่เข้าหลังบ้านได้ ยืนยันการจอง และแก้ข้อมูลโรงแรมกับบริษัท" />
       <Notice ok={text(params.ok)} error={text(params.error)} />
       <div className="card overflow-x-auto">
-        <table className="tbl min-w-[680px]">
+        <table className="tbl tbl-cards md:min-w-[680px]">
           <thead>
             <tr>
               <th scope="col">ชื่อ</th>
@@ -43,12 +43,12 @@ export default async function AdminStaffPage({ searchParams }: { searchParams: P
                   {row.name || '(ไม่มีชื่อ)'}
                   {row.id === staffId ? <span className="ml-2 text-[13px] font-normal text-muted">คุณ</span> : null}
                 </th>
-                <td className="break-all">{row.email}</td>
-                <td className="whitespace-nowrap">{thaiDate(row.created_at.slice(0, 10))}</td>
-                <td>
+                <td data-label="อีเมล" className="break-all">{row.email}</td>
+                <td data-label="เพิ่มเมื่อ" className="whitespace-nowrap">{thaiDate(row.created_at.slice(0, 10))}</td>
+                <td data-label="สถานะ">
                   {!row.is_active ? <Chip tone="off">ปิดใช้งาน</Chip> : row.auth_user_id ? <Chip tone="ok">ใช้งาน</Chip> : <Chip tone="warn">ยังไม่ตั้งรหัสผ่าน</Chip>}
                 </td>
-                <td>
+                <td data-label="">
                   <div className="flex flex-wrap gap-2">
                     {row.is_active && !row.auth_user_id ? (
                       <form action={inviteStaff}>

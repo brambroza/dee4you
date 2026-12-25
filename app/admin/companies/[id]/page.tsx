@@ -131,7 +131,7 @@ export default async function AdminCompanyPage({
             </div>
           ) : null}
           <div className="card overflow-x-auto">
-            <table className="tbl min-w-[940px]">
+            <table className="tbl tbl-cards md:min-w-[940px]">
               <thead>
                 <tr>
                   <th scope="col">ชื่อ</th>
@@ -152,13 +152,13 @@ export default async function AdminCompanyPage({
                       {row.role === 'admin' ? <span className="ml-2 text-[13px] font-normal text-deeper">แอดมินบริษัท</span> : null}
                       {row.position === 'sales' ? <span className="ml-2 text-[13px] font-normal text-muted">เซล</span> : null}
                     </th>
-                    <td className="break-all">{row.email}</td>
-                    <td>{row.group_id ? (groupName.get(row.group_id) ?? '-') : '-'}</td>
-                    <td className="num text-right!">{baht(used.get(row.id) ?? 0)}</td>
-                    <td>
+                    <td data-label="อีเมล" className="break-all">{row.email}</td>
+                    <td data-label="กลุ่ม">{row.group_id ? (groupName.get(row.group_id) ?? '-') : '-'}</td>
+                    <td data-label="ใช้เดือนนี้ (บาท)" className="num text-right!">{baht(used.get(row.id) ?? 0)}</td>
+                    <td data-label="สถานะ">
                       {!row.is_active ? <Chip tone="off">ปิดใช้งาน</Chip> : row.auth_user_id ? <Chip tone="ok">ใช้งาน</Chip> : <Chip tone="warn">ยังไม่ตั้งรหัสผ่าน</Chip>}
                     </td>
-                    <td>
+                    <td data-label="">
                       <div className="flex flex-wrap gap-2">
                         <form action={setMemberRole}>
                           <input type="hidden" name="company_id" value={companyId} />

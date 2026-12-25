@@ -1,5 +1,5 @@
 /** Names of the menu icons. */
-export type NavIconName = 'home' | 'calendar' | 'building' | 'briefcase' | 'users' | 'tag' | 'wallet' | 'receipt' | 'bell' | 'search' | 'bed' | 'more' | 'signout';
+export type NavIconName = 'home' | 'calendar' | 'building' | 'briefcase' | 'users' | 'tag' | 'wallet' | 'receipt' | 'bell' | 'search' | 'bed' | 'more' | 'signout' | 'help' | 'phone' | 'mail' | 'chat' | 'page';
 
 const PATHS: Record<NavIconName, string[]> = {
   home: ['M3 10.5 12 3l9 7.5', 'M5 9.5V20h14V9.5', 'M10 20v-6h4v6'],
@@ -15,6 +15,11 @@ const PATHS: Record<NavIconName, string[]> = {
   bed: ['M3 18V6', 'M3 14h18v4', 'M21 14v-2a3 3 0 0 0-3-3h-7v5', 'M7 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'],
   more: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
   signout: ['M10 4H5v16h5', 'M15 8l4 4-4 4', 'M19 12H9'],
+  help: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8', 'M12 17h.01'],
+  phone: ['M5 4h4l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2L20 15v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z'],
+  mail: ['M3 6h18v12H3z', 'M3 7l9 6 9-6'],
+  chat: ['M4 5h16v11H9l-5 4z', 'M8 9h8', 'M8 12h5'],
+  page: ['M6 3h9l4 4v14H6z', 'M15 3v4h4', 'M9 12h7', 'M9 16h7'],
 };
 
 /**

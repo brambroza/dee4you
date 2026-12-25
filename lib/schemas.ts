@@ -385,3 +385,60 @@ export const creditNoteSchema = z.object({
   amount: z.coerce.number().int().min(1).max(100_000_000),
   reason: trimmed(300).min(1),
 });
+
+/** Empty text, or an https address. */
+const optionalHttps = (max: number) =>
+  trimmed(max).refine((v) => {
+    if (v === '') return true;
+    try {
+      return new URL(v).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  });
+
+/** A question of the public questions page; id 0 (or empty) adds a new one. */
+export const faqItemSchema = z.object({
+  id: z.preprocess((v) => (v === '' || v === null || v === undefined ? 0 : v), z.coerce.number().int().min(0).max(2_000_000_000)),
+  question: trimmed(300).min(1),
+  answer: trimmed(2000).min(1),
+  sort_order: z.preprocess((v) => (v === '' || v === null || v === undefined ? 0 : v), z.coerce.number().int().min(0).max(9999)),
+  is_active: checkbox,
+});
+
+export const faqDeleteSchema = z.object({ id: z.coerce.number().int().min(1).max(2_000_000_000) });
+
+/** Contact details of the public contact page; every field may be empty. */
+export const contactSettingsSchema = z.object({
+  intro: trimmed(500),
+  phone: trimmed(30).regex(/^[0-9+() -]*$/),
+  email: z.union([z.literal(''), email]),
+  line_id: trimmed(41).regex(/^@?[A-Za-z0-9._-]{0,40}$/),
+  facebook: optionalHttps(300),
+  address: trimmed(500),
+  hours: trimmed(200),
+  map_url: optionalHttps(500),
+});
+
+/** Name and phone on the account page. A member has first and last name, other accounts one name. */
+export const profileSchema = z.object({
+  first_name: trimmed(100).min(1),
+  last_name: trimmed(100),
+  phone: trimmed(30).regex(/^[0-9+() -]*$/),
+});
+
+/**
+ * Tax invoice details on the account page: either all empty (cleared), or
+ * name, a valid 13-digit tax id and address together.
+ */
+export const taxProfileSchema = z
+  .object({
+    tax_name: trimmed(200),
+    tax_id: z.string().trim().max(20).transform((v) => v.replace(/[\s-]/g, '')),
+    tax_branch: trimmed(100),
+    tax_address: trimmed(500),
+  })
+  .refine((v) => {
+    const empty = v.tax_name === '' && v.tax_id === '' && v.tax_branch === '' && v.tax_address === '';
+    return empty || (v.tax_name !== '' && v.tax_address !== '' && thaiId.safeParse(v.tax_id).success);
+  });

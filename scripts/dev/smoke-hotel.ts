@@ -174,7 +174,7 @@ async function main(): Promise<void> {
     // 1. Staff create the account.
     const staff = await signIn(browser, need('SMOKE_STAFF'), 1280);
     await staff.goto(`${base}/admin/hotels/${hotelId}`);
-    check('staff see the accounts section', await seen(staff, /บัญชีของโรงแรม \(0\)/));
+    check('staff see the accounts section', await seen(staff, /บัญชีของโรงแรม \(\d+\)/));
     check('no cost change yet', await seen(staff, 'โรงแรมยังไม่เคยแก้ราคาทุนเอง'));
     await staff.fill('#account-email', need('SMOKE_MEMBER'));
     await staff.fill('#account-name', 'ซ้ำ');

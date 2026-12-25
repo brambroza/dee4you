@@ -14,6 +14,7 @@ export function Nav({
   links,
   name,
   detail,
+  avatar,
   remaining,
   badge,
   inbox,
@@ -22,6 +23,7 @@ export function Nav({
   links: { href: string; label: string; icon: NavIconName; match: string[] }[];
   name: string;
   detail: string;
+  avatar?: string | null;
   remaining?: number | null;
   badge?: string;
   inbox?: { audience: Audience; initial: Inbox };
@@ -33,5 +35,5 @@ export function Nav({
     icon: link.icon,
     current: link.match.some((prefix) => (prefix === '/' ? path === '/' : prefix.startsWith('=') ? path === prefix.slice(1) : path.startsWith(prefix))),
   }));
-  return <SiteHeader home={home} items={items} name={name} detail={detail} remaining={remaining} badge={badge} inbox={inbox} />;
+  return <SiteHeader home={home} items={items} name={name} detail={detail} avatar={avatar} remaining={remaining} badge={badge} inbox={inbox} />;
 }

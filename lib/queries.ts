@@ -1,4 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { toProfile, type UserProfile } from './profile';
+import { EMPTY_CONTACT, type ContactSettings, type FaqItem } from './site-content';
 
 /** Quota of the signed-in member for the current month. */
 export interface Quota {
@@ -59,4 +61,36 @@ export async function loadProvinces(supabase: SupabaseClient): Promise<Province[
 export function one<T>(value: T | T[] | null | undefined): T | null {
   if (Array.isArray(value)) return value[0] ?? null;
   return value ?? null;
+}
+
+/**
+ * Load the questions of the public questions page.
+ * @param supabase a client that may read faq_items (service role, or signed-in staff)
+ * @returns every question, or null when the table could not be read
+ */
+export async function loadFaq(supabase: SupabaseClient): Promise<FaqItem[] | null> {
+  const { data, error } = await supabase.from('faq_items').select('id, question, answer, sort_order, is_active').order('sort_order').order('id');
+  return error ? null : ((data ?? []) as FaqItem[]);
+}
+
+/**
+ * Load the details of the public contact page.
+ * @param supabase a client that may read contact_settings (service role, or signed-in staff)
+ * @returns the details; all empty when nothing is saved or the table could not be read
+ */
+export async function loadContact(supabase: SupabaseClient): Promise<ContactSettings> {
+  const { data } = await supabase.from('contact_settings').select('intro, phone, email, line_id, facebook, address, hours, map_url').maybeSingle();
+  const row = (data ?? {}) as Partial<Record<keyof ContactSettings, unknown>>;
+  return Object.fromEntries((Object.keys(EMPTY_CONTACT) as (keyof ContactSettings)[]).map((key) => [key, typeof row[key] === 'string' ? row[key] : ''])) as unknown as ContactSettings;
+}
+
+/**
+ * Load the personal details of a sign-in (phone, picture, tax invoice details).
+ * @param supabase client of the signed-in person (reads the own row), or the service role
+ * @param userId id of the sign-in
+ * @returns profile; all empty when nothing is saved or the table could not be read
+ */
+export async function loadProfile(supabase: SupabaseClient, userId: string): Promise<UserProfile> {
+  const { data } = await supabase.from('user_profiles').select('phone, avatar_path, tax_name, tax_id, tax_branch, tax_address').eq('user_id', userId).maybeSingle();
+  return toProfile(data);
 }

@@ -72,7 +72,7 @@ export default async function PublicBookingPage({ params, searchParams }: { para
       </div>
       <Notice ok={text(query.ok)} error={text(query.error)} />
 
-      <div className="grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-start">
+      <div data-reveal-group="up" className="grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-start">
         <section className="card flex flex-col gap-4 p-5" aria-labelledby="facts">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="facts" className="font-semibold">

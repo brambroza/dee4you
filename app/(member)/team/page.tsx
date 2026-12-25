@@ -125,7 +125,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           </a>
         </p>
         <div className="card overflow-x-auto">
-          <table className="tbl min-w-[860px]">
+          <table className="tbl tbl-cards md:min-w-[860px]">
             <thead>
               <tr>
                 <th scope="col">ชื่อ</th>
@@ -146,18 +146,18 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                     {row.role === 'admin' ? <span className="ml-2 text-[13px] font-normal text-muted">แอดมิน</span> : null}
                     {row.position === 'sales' ? <span className="ml-2 text-[13px] font-normal text-muted">เซล</span> : null}
                   </th>
-                  <td className="break-all">{row.email}</td>
-                  <td>{row.group_id ? (groupName.get(row.group_id) ?? '-') : <span className="text-warn">ไม่มีกลุ่ม</span>}</td>
-                  <td className="num text-right! whitespace-nowrap">
+                  <td data-label="อีเมล" className="break-all">{row.email}</td>
+                  <td data-label="กลุ่ม">{row.group_id ? (groupName.get(row.group_id) ?? '-') : <span className="text-warn">ไม่มีกลุ่ม</span>}</td>
+                  <td data-label="ใช้เดือนนี้ / วงเงิน (บาท)" className="num text-right! whitespace-nowrap">
                     <span className={limitOf(row) !== null && (used.get(row.id) ?? 0) >= (limitOf(row) ?? 0) && (used.get(row.id) ?? 0) > 0 ? 'font-semibold text-warn' : ''}>
                       {baht(used.get(row.id) ?? 0)}
                     </span>
                     <span className="text-muted"> / {limitOf(row) !== null ? baht(limitOf(row)) : '-'}</span>
                   </td>
-                  <td>
+                  <td data-label="สถานะ">
                     {!row.is_active ? <Chip tone="off">ปิดใช้งาน</Chip> : row.auth_user_id ? <Chip tone="ok">ใช้งาน</Chip> : <Chip tone="warn">ยังไม่ตั้งรหัสผ่าน</Chip>}
                   </td>
-                  <td>
+                  <td data-label="">
                     {row.is_active && !row.auth_user_id ? (
                       <form action={resendInvite}>
                         <input type="hidden" name="member_id" value={row.id} />

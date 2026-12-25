@@ -55,7 +55,7 @@ export default async function AdminNotificationsPage({ searchParams }: { searchP
   return (
     <main className="mx-auto flex max-w-[1000px] flex-col gap-6 px-4 py-6 md:px-6">
       <PageHeader title="แจ้งเตือน" subtitle="กำหนดว่าเหตุการณ์ใดส่งอีเมลหรือ SMS ถึงใคร และข้อความที่ส่ง" />
-      <div className="self-start">
+      <div className="max-w-full self-start">
         <Segments items={TABS.map((item) => ({ label: item.label, href: item.id === 'events' ? PATH : `${PATH}?tab=${item.id}`, current: item.id === tab }))} />
       </div>
       <Notice ok={text(params.ok)} error={text(params.error)} />
@@ -367,7 +367,7 @@ async function LogTab({ supabase, page }: { supabase: Client; page: number }) {
   return (
     <section className="flex flex-col gap-3">
       <div className="card overflow-x-auto">
-        <table className="tbl min-w-[820px]">
+        <table className="tbl tbl-cards md:min-w-[820px]">
           <thead>
             <tr>
               <th scope="col">เวลา</th>
@@ -389,17 +389,17 @@ async function LogTab({ supabase, page }: { supabase: Client; page: number }) {
                   <th scope="row" className="num whitespace-nowrap">
                     {thaiDateTime(row.created_at)}
                   </th>
-                  <td>{row.channel === 'sms' ? 'SMS' : 'อีเมล'}</td>
-                  <td className="[overflow-wrap:anywhere]">
+                  <td data-label="ช่องทาง">{row.channel === 'sms' ? 'SMS' : 'อีเมล'}</td>
+                  <td data-label="ถึง" className="[overflow-wrap:anywhere]">
                     {KINDS[row.recipient_kind] ?? row.recipient_kind} {row.recipient === '-' ? '' : maskRecipient(row.recipient)}
                   </td>
-                  <td>{row.event === 'test' ? 'ทดสอบ' : (EVENTS.find((event) => event.id === row.event)?.name ?? row.event)}</td>
-                  <td>{row.booking_id && booking ? <Link href={`/admin/bookings/${row.booking_id}`}>{booking.code}</Link> : '-'}</td>
-                  <td>
+                  <td data-label="เหตุการณ์">{row.event === 'test' ? 'ทดสอบ' : (EVENTS.find((event) => event.id === row.event)?.name ?? row.event)}</td>
+                  <td data-label="การจอง">{row.booking_id && booking ? <Link href={`/admin/bookings/${row.booking_id}`}>{booking.code}</Link> : '-'}</td>
+                  <td data-label="สถานะ">
                     {row.status === 'sent' ? <Chip tone="ok">ส่งแล้ว</Chip> : row.status === 'failed' ? <Chip tone="warn">ไม่สำเร็จ</Chip> : <Chip tone="off">ไม่ได้ส่ง</Chip>}
                     {row.detail ? <div className="mt-0.5 text-xs text-muted">{detailText(row.detail)}</div> : null}
                   </td>
-                  <td>
+                  <td data-label="">
                     {row.status === 'failed' && row.event !== 'test' && row.booking_id ? (
                       <form action={resendNotification}>
                         <input type="hidden" name="log_id" value={row.id} />

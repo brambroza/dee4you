@@ -53,7 +53,7 @@ export default async function HotelBookingsPage({ searchParams }: { searchParams
         <div className="card p-6 text-muted">{view === 'coming' ? 'ยังไม่มีการจองที่กำลังจะมาถึง' : 'ไม่มีการจองในช่วง 90 วันที่ผ่านมา'}</div>
       ) : (
         <div className="card overflow-x-auto">
-          <table className="tbl">
+          <table className="tbl tbl-cards">
             <thead>
               <tr>
                 <th scope="col">เลขที่จอง</th>
@@ -76,21 +76,21 @@ export default async function HotelBookingsPage({ searchParams }: { searchParams
                   <th scope="row" className="num whitespace-nowrap">
                     {row.code}
                   </th>
-                  <td>
+                  <td data-label="ผู้เข้าพัก">
                     {row.guest_name ?? '-'}
                     <span className="block text-[13px] text-muted">
                       {row.guest_phone ? `${row.guest_phone} · ` : ''}ผู้ใหญ่ {row.adults}
                       {row.children > 0 ? ` เด็ก ${row.children}` : ''}
                     </span>
                   </td>
-                  <td>{row.room_name ?? '-'}</td>
-                  <td className="num whitespace-nowrap">{thaiDate(row.check_in)}</td>
-                  <td className="num whitespace-nowrap">{thaiDate(row.check_out)}</td>
-                  <td className="num text-right! whitespace-nowrap">
+                  <td data-label="ห้อง">{row.room_name ?? '-'}</td>
+                  <td data-label="เข้าพัก" className="num whitespace-nowrap">{thaiDate(row.check_in)}</td>
+                  <td data-label="ออก" className="num whitespace-nowrap">{thaiDate(row.check_out)}</td>
+                  <td data-label="ห้อง × คืน" className="num text-right! whitespace-nowrap">
                     {row.units} × {row.nights}
                   </td>
-                  <td className="num text-right!">{row.cost_total ? baht(row.cost_total) : '-'}</td>
-                  <td>
+                  <td data-label="ยอดราคาทุน" className="num text-right!">{row.cost_total ? baht(row.cost_total) : '-'}</td>
+                  <td data-label="สถานะ">
                     <StatusChip status={row.status} />
                   </td>
                 </tr>
