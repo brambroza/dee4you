@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/amnartkongpet/Project/2026/hotel-booking/components/print-button.tsx"],"sourcesContent":["'use client';\n\n/**\n * Button that opens the browser's print dialog.\n * @param props button text\n */\nexport function PrintButton({ children }: { children: string }) {\n  return (\n    <button type=\"button\" className=\"btn-outline print:hidden\" onClick={() => window.print()}>\n      {children}\n    </button>\n  );\n}\n"],"names":["PrintButton","children","type","className","onClick","window","print"],"mappings":";;;;;AAAA;;AAMO,SAASA,YAAY,EAAEC,QAAQ,EAAwB;IAC5D,qBACE,8OAAC;QAAOC,MAAK;QAASC,WAAU;QAA2BC,SAAS,IAAMC,OAAOC,KAAK;kBACnFL;;;;;;AAGP"}}]
+}

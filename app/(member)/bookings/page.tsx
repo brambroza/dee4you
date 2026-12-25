@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BOOKING_COLUMNS, BookingTable, type BookingRow } from '@/components/booking-table';
 import { Field, Notice, PageHeader, Pagination, Segments } from '@/components/ui';
 import { requireMember } from '@/lib/auth';
@@ -76,6 +77,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
         <a href={`/bookings/export${queryString(keep)}`} download className="underline">
           ส่งออก CSV
         </a>
+        {' · '}
+        <Link href={`/bookings/report${queryString({ scope: keep.scope })}`} className="underline">
+          รายงานสรุปค่าใช้จ่าย (PDF)
+        </Link>
       </p>
       <BookingTable rows={(data ?? []) as unknown as BookingRow[]} hrefBase="/bookings" />
       <Pagination page={page} pageSize={PAGE_SIZE} total={count ?? 0} path="/bookings" query={keep} />

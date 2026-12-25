@@ -98,4 +98,7 @@ body {
   .card { border-color: #999; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
   [data-reveal], [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  /* Wide reports print on landscape paper; other pages keep the default. */
+  .report-page { page: report; }
 }
+@page report { size: A4 landscape; margin: 12mm; }

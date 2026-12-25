@@ -1,0 +1,15 @@
+{
+  "node": {
+    "00c03bd4c3901cc2d25f0ee2e4d370c34cb0b1309c": {
+      "workers": {
+        "app/(member)/bookings/report/page": {
+          "moduleId": "[project]/.next-internal/server/app/(member)/bookings/report/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/app/inbox-actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "markInboxSeen",
+      "filename": "app/inbox-actions.ts"
+    }
+  },
+  "edge": {}
+}

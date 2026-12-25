@@ -103,6 +103,10 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
         <a href={`/admin/bookings/export${queryString(keep)}`} download className="underline">
           ส่งออก CSV
         </a>
+        {' · '}
+        <Link href={`/admin/bookings/report${queryString({ company: companyId || null, hotel: rawHotel, from, to })}`} className="underline">
+          รายงานสรุปค่าใช้จ่าย (PDF)
+        </Link>
       </p>
       <BookingTable rows={(list.data ?? []) as unknown as BookingRow[]} hrefBase="/admin/bookings" showCompany confirm={setBookingStatus} confirmQuery={queryString({ ...keep, page: page > 1 ? page : null })} />
       <Pagination page={page} pageSize={PAGE_SIZE} total={list.count ?? 0} path="/admin/bookings" query={keep} />

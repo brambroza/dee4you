@@ -1,0 +1,6 @@
+{
+  "/admin/bookings/page": "app/admin/bookings/page.js",
+  "/admin/bookings/report/page": "app/admin/bookings/report/page.js",
+  "/auth/confirm/route": "app/auth/confirm/route.js",
+  "/auth/set-password/page": "app/auth/set-password/page.js"
+}
