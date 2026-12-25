@@ -1,0 +1,16 @@
+# Legacy system copy: contains database passwords and backdoor files. Never commit.
+wwwroot/
+# Legacy database dumps and generated import data: contain personal data.
+dbold/
+supabase/seed/
+
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+.next/
+.vercel/
+supabase/.temp/
+.next-local/

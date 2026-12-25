@@ -1,0 +1,45 @@
+{
+  "name": "hotel-booking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "legacy:import": "tsx scripts/legacy-import/main.ts",
+    "legacy:media": "tsx scripts/legacy-import/upload-media.ts",
+    "legacy:credentials": "tsx scripts/legacy-import/credentials.ts",
+    "legacy:blocks": "tsx scripts/legacy-import/blocks.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "dev:users": "tsx scripts/dev/seed-users.ts"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^3.2.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@types/qrcode": "^1.5.6",
+    "next": "^16.5.3",
+    "nodemailer": "^11.1.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

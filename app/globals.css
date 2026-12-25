@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --color-sky: #cfe4f7;       /* pastel header */
+  --color-deep: #1d5fa8;      /* buttons, links */
+  --color-deeper: #164a85;
+  --color-tint: #e6f0fa;
+  --color-ground: #f5f8fb;
+  --color-ink: #16202e;
+  --color-soft: #3e566e;
+  --color-muted: #55607a;
+  --color-line: #dfe3ec;
+  --color-edge: #c5ccda;
+  --color-price: #b4472b;
+  --color-ok-bg: #e5f4ec;
+  --color-ok: #0a6b3d;
+  --color-warn-bg: #fdede3;
+  --color-warn: #a63a0b;
+  --color-info-bg: #e3ecf7;
+  --color-info: #1f4e8c;
+  --color-off-bg: #eceef3;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@layer base {
+  a { color: var(--color-deep); }
+  a:hover { color: var(--color-deeper); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffc533;
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-deep px-4 text-sm font-semibold text-white hover:bg-deeper hover:text-white disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-outline { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-edge bg-white px-4 text-sm text-ink hover:bg-ground hover:text-ink disabled:opacity-60; }
+  .btn-danger { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-warn bg-white px-4 text-sm font-semibold text-warn hover:bg-warn-bg disabled:opacity-60; }
+  .input { @apply box-border h-11 w-full rounded-lg border border-edge bg-white px-3 text-sm text-ink; }
+  .label { @apply mb-1 block text-xs text-muted; }
+  .card { @apply rounded-xl border border-line bg-white; }
+  .chip { @apply inline-block rounded-md px-2.5 py-0.5 text-[13px] whitespace-nowrap; }
+  .tbl { @apply w-full border-separate border-spacing-0 text-sm; }
+  .tbl th, .tbl td { @apply border-b border-line px-3.5 py-3 text-left align-middle; }
+  .tbl thead th { @apply text-xs font-medium text-muted; }
+  .tbl tbody th { @apply font-normal; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .card { border-color: #999; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
