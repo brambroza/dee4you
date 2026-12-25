@@ -26,14 +26,27 @@ export interface BookingFilter {
   hotelTerm: string;
   from: string;
   to: string;
+  /** Who booked: everyone, company employees only, or public customers only. */
+  channel: 'all' | 'member' | 'public';
+  /** What the period filters: the check-in date or the day the booking was made. */
+  dateBy: 'stay' | 'created';
+  /** One employee (member id), 0 for everyone. */
+  memberId: number;
+  /** The list of bookings, or one line per person. */
+  view: 'list' | 'people';
 }
 
 /**
- * Read the queue filters from search parameters.
- * @param params search parameters (tab, q, company, hotel, from, to)
+ * Read the queue filters from search parameters. A period that is reversed
+ * is swapped.
+ * @param params search parameters (tab, q, company, hotel, from, to, channel, date, member, view)
  * @returns safe filter values; unknown or malformed values are dropped
  */
 export function parseBookingFilter(params: Record<string, ParamValue>): BookingFilter {
+  let from = parseIsoDate(text(params.from)) ? text(params.from) : '';
+  let to = parseIsoDate(text(params.to)) ? text(params.to) : '';
+  if (from && to && to < from) [from, to] = [to, from];
+  const channel = text(params.channel);
   return {
     tab: BOOKING_TABS.find((item) => item.key === text(params.tab)) ?? (BOOKING_TABS[0] as (typeof BOOKING_TABS)[number]),
     rawTerm: text(params.q, 60),
@@ -41,8 +54,12 @@ export function parseBookingFilter(params: Record<string, ParamValue>): BookingF
     companyId: int(params.company, 0, 0, 2_000_000_000),
     rawHotel: text(params.hotel, 60),
     hotelTerm: likeTerm(text(params.hotel, 60)),
-    from: parseIsoDate(text(params.from)) ? text(params.from) : '',
-    to: parseIsoDate(text(params.to)) ? text(params.to) : '',
+    from,
+    to,
+    channel: channel === 'member' || channel === 'public' ? channel : 'all',
+    dateBy: text(params.date) === 'created' ? 'created' : 'stay',
+    memberId: int(params.member, 0, 0, 2_000_000_000),
+    view: text(params.view) === 'people' ? 'people' : 'list',
   };
 }
 

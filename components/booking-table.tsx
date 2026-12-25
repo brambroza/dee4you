@@ -17,6 +17,8 @@ export interface BookingRow {
   guest_name: string | null;
   hotel: { name: string; province: { name_th: string } | { name_th: string }[] | null } | { name: string; province: { name_th: string } | { name_th: string }[] | null }[] | null;
   member?: { first_name: string; last_name: string; company?: { name: string } | { name: string }[] | null } | { first_name: string; last_name: string; company?: { name: string } | { name: string }[] | null }[] | null;
+  /** Payment record of a booking from the public channel; absent for employee bookings. */
+  pay?: { booking_id: number } | { booking_id: number }[] | null;
 }
 
 /** Columns selected for BookingRow. */
@@ -70,7 +72,7 @@ export function BookingTable({
       hotelName: hotel?.name ?? 'ที่พักปิดให้บริการแล้ว',
       province: one(hotel?.province)?.name_th ?? '',
       who: row.guest_name ?? (member ? `${member.first_name} ${member.last_name}`.trim() : '-'),
-      company: one(member?.company)?.name ?? '',
+      company: one(member?.company)?.name ?? (one(row.pay) ? 'ลูกค้าทั่วไป' : ''),
       dates: `${thaiDate(row.check_in, false)} – ${thaiDate(row.check_out)}`,
     };
   });
