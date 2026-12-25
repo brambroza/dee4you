@@ -178,7 +178,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 ))}
               </ul>
             )}
-            <p className="text-muted">นอกช่วงนี้หรือเดินทางส่วนตัว ให้จองผ่านช่องทางบุคคลทั่วไป (กำลังพัฒนา)</p>
+            <p className="text-muted">นอกช่วงนี้หรือเดินทางส่วนตัว ให้จองผ่าน<Link href="/stay" className="underline">ช่องทางบุคคลทั่วไป</Link></p>
           </section>
         ) : null}
         {!quota ? (
