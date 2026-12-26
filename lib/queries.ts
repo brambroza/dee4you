@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { parseLandingTemplate, type LandingTemplate } from './landing-template';
 import { toProfile, type UserProfile } from './profile';
 import { EMPTY_CONTACT, type ContactSettings, type FaqItem } from './site-content';
 
@@ -82,6 +83,16 @@ export async function loadContact(supabase: SupabaseClient): Promise<ContactSett
   const { data } = await supabase.from('contact_settings').select('intro, phone, email, line_id, facebook, address, hours, map_url').maybeSingle();
   const row = (data ?? {}) as Partial<Record<keyof ContactSettings, unknown>>;
   return Object.fromEntries((Object.keys(EMPTY_CONTACT) as (keyof ContactSettings)[]).map((key) => [key, typeof row[key] === 'string' ? row[key] : ''])) as unknown as ContactSettings;
+}
+
+/**
+ * Load the design of the public landing page that staff picked.
+ * @param supabase a client that may read site_settings (service role, or signed-in staff)
+ * @returns the design; the default one when nothing is saved or the table could not be read
+ */
+export async function loadLandingTemplate(supabase: SupabaseClient): Promise<LandingTemplate> {
+  const { data } = await supabase.from('site_settings').select('landing_template').maybeSingle();
+  return parseLandingTemplate((data as { landing_template?: unknown } | null)?.landing_template);
 }
 
 /**

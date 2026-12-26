@@ -4,6 +4,7 @@
  */
 import { z } from 'zod';
 import { parseIsoDate } from './format';
+import { LANDING_TEMPLATE_KEYS } from './landing-template';
 import { validThaiId } from './payment-text';
 
 const id = z.coerce.number().int().positive().max(2_000_000_000);
@@ -436,6 +437,9 @@ export const contactSettingsSchema = z.object({
   hours: trimmed(200),
   map_url: optionalHttps(500),
 });
+
+/** Design of the public landing page, picked in the back office. */
+export const landingTemplateSchema = z.object({ landing_template: z.enum(LANDING_TEMPLATE_KEYS) });
 
 /** Name and phone on the account page. A member has first and last name, other accounts one name. */
 export const profileSchema = z.object({

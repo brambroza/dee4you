@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireStaff } from '@/lib/auth';
-import { contactSettingsSchema, faqDeleteSchema, faqItemSchema } from '@/lib/schemas';
+import { contactSettingsSchema, faqDeleteSchema, faqItemSchema, landingTemplateSchema } from '@/lib/schemas';
 import { createAdminClient } from '@/lib/supabase/server';
 
 const PATH = '/admin/content';
@@ -13,6 +13,7 @@ function refresh(): void {
   revalidatePath(PATH);
   revalidatePath('/stay/faq');
   revalidatePath('/stay/contact');
+  revalidatePath('/stay');
 }
 
 /**
@@ -56,4 +57,20 @@ export async function saveContact(form: FormData): Promise<void> {
   const { error } = await createAdminClient().from('contact_settings').update({ ...parsed.data, updated_at: new Date().toISOString() }).eq('id', true);
   refresh();
   redirect(`${PATH}?tab=contact&${error ? 'error=unknown' : 'ok=ok/saved'}`);
+}
+
+/**
+ * Choose the design of the public landing page (/stay).
+ * @param form form with landing_template
+ */
+export async function saveLandingTemplate(form: FormData): Promise<void> {
+  await requireStaff();
+  const parsed = landingTemplateSchema.safeParse({ landing_template: form.get('landing_template') });
+  if (!parsed.success) redirect(`${PATH}?tab=landing&error=content/invalid-landing`);
+  // Upsert, so the choice is saved even if the single row was removed by hand.
+  const { error } = await createAdminClient()
+    .from('site_settings')
+    .upsert({ id: true, landing_template: parsed.data.landing_template, updated_at: new Date().toISOString() });
+  refresh();
+  redirect(`${PATH}?tab=landing&${error ? 'error=unknown' : 'ok=ok/saved'}`);
 }

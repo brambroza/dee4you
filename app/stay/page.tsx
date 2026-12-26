@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BentoLanding } from '@/components/landing/bento';
+import type { LandingData } from '@/components/landing/parts';
+import { RouteLanding } from '@/components/landing/route';
+import { SunriseLanding } from '@/components/landing/sunrise';
+import { TicketLanding } from '@/components/landing/ticket';
 import { StayLanding, type LandingHotel } from '@/components/stay-landing';
 import { Chip, Field, Notice, Pagination } from '@/components/ui';
 import { baht, bangkokToday, mediaUrl, thaiDate } from '@/lib/format';
 import { LANDING_DESCRIPTION, LANDING_KEYWORDS, LANDING_TITLE, isIndexable, topProvinces } from '@/lib/landing';
+import { resolveLandingTemplate, type LandingTemplate } from '@/lib/landing-template';
 import { int, likeTerm, parseStay, queryString, text, type ParamValue } from '@/lib/params';
-import { loadProvinces, one } from '@/lib/queries';
-import { createAdminClient } from '@/lib/supabase/server';
+import { loadLandingTemplate, loadProvinces, one } from '@/lib/queries';
+import { createAdminClient, createClient } from '@/lib/supabase/server';
+import type { ReactNode } from 'react';
 
 /** Parameters that turn the page from the landing page into search results. */
 const SEARCH_KEYS = ['province', 'district', 'q', 'in', 'out', 'guests', 'sort', 'full', 'page'];
@@ -38,6 +45,31 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     robots: { index: indexable, follow: indexable },
     openGraph: { title: LANDING_TITLE, description: LANDING_DESCRIPTION, type: 'website', locale: 'th_TH', siteName: 'Hotel Fleet Card', url: '/stay' },
   };
+}
+
+/** The landing page designs other than the classic one, which is written in this file. */
+const THEMED_LANDINGS: Record<Exclude<LandingTemplate, 'classic'>, (props: LandingData) => ReactNode> = {
+  route: RouteLanding,
+  ticket: TicketLanding,
+  sunrise: SunriseLanding,
+  bento: BentoLanding,
+};
+
+/**
+ * Whether the request comes from signed-in staff. Asked only when a design
+ * preview is requested, so ordinary visits do not pay for the lookup.
+ * @returns true for staff, false for everybody else and when the lookup fails
+ */
+async function isStaffRequest(): Promise<boolean> {
+  try {
+    const client = await createClient();
+    const { data } = await client.auth.getUser();
+    if (!data.user) return false;
+    const { data: staffId } = await client.rpc('current_staff_id');
+    return typeof staffId === 'number';
+  } catch {
+    return false;
+  }
 }
 
 const PAGE_SIZE = 12;
@@ -160,6 +192,35 @@ export default async function PublicSearchPage({ searchParams }: { searchParams:
         image: mediaUrl(hotel.hotel_images[0]?.path),
       })),
     };
+  }
+
+  // Design picked in the back office; staff may look at another one with ?preview=<key>.
+  const previewKey = text(params.preview, 20);
+  const template: LandingTemplate = landing ? resolveLandingTemplate(await loadLandingTemplate(admin), previewKey, previewKey !== '' && (await isStaffRequest())) : 'classic';
+  if (template !== 'classic') {
+    const Themed = THEMED_LANDINGS[template];
+    return (
+      <Themed
+        hotelCount={figures.hotelCount}
+        provinceCount={figures.provinceCount}
+        topProvinces={figures.provinces}
+        hotels={figures.hotels}
+        provinces={provinces}
+        stay={stay}
+        today={bangkokToday()}
+        stayQuery={stayQuery}
+        notice={
+          <div className="flex flex-col gap-3 py-3 empty:hidden">
+            <Notice ok={text(params.ok)} error={text(params.error)} />
+            {!open ? (
+              <div role="alert" className="rounded-lg border border-warn bg-warn-bg px-4 py-3 text-sm text-warn">
+                ยังไม่เปิดรับจองออนไลน์สำหรับบุคคลทั่วไป ดูที่พักและราคาได้ แต่ยังกดจองไม่ได้
+              </div>
+            ) : null}
+          </div>
+        }
+      />
+    );
   }
 
   return (

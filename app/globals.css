@@ -87,6 +87,26 @@ body {
   .lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgb(22 32 46 / 0.32); }
 }
 
+/* Landing page designs (components/landing): the header of the public pages
+   takes the ground colour of the design that is on the page. */
+.motion:has([data-landing='route']) > header { background: #f5f8fb; }
+.motion:has([data-landing='ticket']) > header { background: #fff; }
+.motion:has([data-landing='sunrise']) > header { background: #f4f1ff; }
+.motion:has([data-landing='bento']) > header { background: #eceff3; }
+
+/* Entrances of the landing page designs. Each element has its finished look
+   in its own classes; the keyframes only say where it comes from. */
+@keyframes landing-draw { from { stroke-dashoffset: 1; } }
+@keyframes landing-drop { from { transform: translateY(-40px) rotate(-5deg); opacity: 0; } }
+@keyframes landing-sun { from { transform: translateY(280px); } }
+@keyframes landing-ring { from { transform: scale(0.7); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-draw { animation: landing-draw 2.6s cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .landing-drop { animation: landing-drop 1s cubic-bezier(0.2, 1.2, 0.3, 1) both 0.2s; }
+  .landing-sun { animation: landing-sun 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .landing-ring { animation: landing-ring 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.3s; }
+}
+
 /* Elements that GSAP reveals start hidden, so they do not flash before the
    script runs. components/motion.tsx marks them with data-revealed. */
 /* Elements that slide in from the side must not widen the page. */
