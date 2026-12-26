@@ -20,6 +20,10 @@
   --color-info-bg: #e3ecf7;
   --color-info: #1f4e8c;
   --color-off-bg: #eceef3;
+  /* Chart series. Fixed per channel: 1 companies, 2 general customers, 0 unknown. Checked for colour-blind separation. */
+  --color-series-0: #8b93a5;
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
 }
 
 body {
