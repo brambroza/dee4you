@@ -59,6 +59,9 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
   return (
     <main className="mx-auto flex max-w-[1200px] flex-col gap-5 px-4 py-6 md:px-6">
       <PageHeader title="กลุ่มและโควต้า" subtitle="กำหนดวงเงินและจังหวัดที่แต่ละกลุ่มจองได้">
+        <Link href="/team/trips" className="btn-outline">
+          ทริปของเซล
+        </Link>
         <Link href={tab === 'groups' ? '/team/groups/new' : '/team/members/new'} className="btn">
           {tab === 'groups' ? 'เพิ่มกลุ่ม' : 'เพิ่มพนักงาน'}
         </Link>

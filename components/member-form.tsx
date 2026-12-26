@@ -65,7 +65,7 @@ export function MemberForm({
       </div>
       <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
         <legend className="font-semibold">สิทธิ์การจองเฉพาะคนนี้</legend>
-        <Field label="ประเภทพนักงาน" htmlFor="position" hint="เซล จองได้เฉพาะช่วงวันเดินทางที่กำหนดไว้ด้านล่างหลังบันทึก">
+        <Field label="ประเภทพนักงาน" htmlFor="position" hint="เซล จองได้เฉพาะช่วงวันเดินทางที่กำหนดไว้ด้านล่าง ถ้ายังไม่มีช่วงหรือกติการายเดือน เซลจะจองไม่ได้เลย">
           <select id="position" name="position" defaultValue={member.position} className="input">
             <option value="staff">พนักงานทั่วไป (จองได้ทุกวัน)</option>
             <option value="sales">เซล (จองได้เฉพาะช่วงวันเดินทาง)</option>

@@ -143,6 +143,23 @@ export const windowSchema = z
   .object({ member_id: id, date_from: isoDate, date_to: isoDate, note: trimmed(200) })
   .refine((v) => v.date_to >= v.date_from);
 
+export const windowUpdateSchema = z
+  .object({ window_id: id, date_from: isoDate, date_to: isoDate, note: trimmed(200) })
+  .refine((v) => v.date_to >= v.date_from);
+
+const monthDay = z.coerce.number().int().min(1).max(31);
+
+/** Monthly rule: a day_to below day_from runs into the next month. */
+export const ruleSchema = z.object({ member_id: id, day_from: monthDay, day_to: monthDay, note: trimmed(200) });
+
+const memberIds = z.array(id).min(1).max(200);
+
+export const windowBulkSchema = z
+  .object({ member_ids: memberIds, date_from: isoDate, date_to: isoDate, note: trimmed(200) })
+  .refine((v) => v.date_to >= v.date_from);
+
+export const ruleBulkSchema = z.object({ member_ids: memberIds, day_from: monthDay, day_to: monthDay, note: trimmed(200) });
+
 /**
  * Coordinate from a form: blank means "not known".
  * @param limit largest absolute value (90 for latitude, 180 for longitude)

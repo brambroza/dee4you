@@ -121,9 +121,14 @@ export default async function AdminCompanyPage({
             <h2 id="members" className="text-lg font-bold">
               พนักงาน ({members.length})
             </h2>
-            <Link href={`/admin/companies/${companyId}/members/new`} className="btn-outline">
-              เพิ่มพนักงาน
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href={`/admin/companies/${companyId}/trips`} className="btn-outline">
+                ทริปของเซล
+              </Link>
+              <Link href={`/admin/companies/${companyId}/members/new`} className="btn-outline">
+                เพิ่มพนักงาน
+              </Link>
+            </div>
           </div>
           {!hasAdmin ? (
             <div role="alert" className="rounded-lg border border-warn bg-warn-bg px-4 py-3 text-sm text-warn">

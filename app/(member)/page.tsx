@@ -7,6 +7,7 @@ import { checkIn, checkOut } from './actions';
 import { baht, bangkokToday, mediaUrl, thaiDate } from '@/lib/format';
 import { int, likeTerm, parseStay, queryString, text, type ParamValue } from '@/lib/params';
 import { loadAllowedProvinces, loadProvinces, loadQuota, one } from '@/lib/queries';
+import { ruleLabel, type TravelRule } from '@/lib/trips';
 
 export const metadata: Metadata = { title: 'ค้นหาที่พัก' };
 
@@ -55,6 +56,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       ? (((await supabase.from('member_travel_windows').select('id, date_from, date_to, note').eq('member_id', member.id).gte('date_to', bangkokToday()).order('date_from').limit(12))
           .data ?? []) as { id: number; date_from: string; date_to: string; note: string | null }[])
       : null;
+  const rules = windows
+    ? (((await supabase.from('member_travel_rules').select('id, member_id, day_from, day_to, note').eq('member_id', member.id).order('day_from').limit(6)).data ?? []) as TravelRule[])
+    : [];
   const [provinces, allowed, free, districts] = await Promise.all([
     loadProvinces(supabase),
     loadAllowedProvinces(supabase, quota),
@@ -166,10 +170,16 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <h2 id="windows-title" className="font-semibold">
               ช่วงวันเดินทางที่บริษัทอนุมัติให้คุณจอง
             </h2>
-            {windows.length === 0 ? (
+            {windows.length === 0 && rules.length === 0 ? (
               <p className="text-warn">ยังไม่มีช่วงวันเดินทางที่อนุมัติ กรุณาติดต่อแอดมินบริษัท</p>
             ) : (
               <ul className="flex flex-wrap gap-2">
+                {rules.map((item) => (
+                  <li key={`rule-${item.id}`} className="chip bg-sky">
+                    {ruleLabel(item)}
+                    {item.note ? ` · ${item.note}` : ''}
+                  </li>
+                ))}
                 {windows.map((item) => (
                   <li key={item.id} className="chip bg-sky">
                     {thaiDate(item.date_from, false)} ถึง {thaiDate(item.date_to)}
