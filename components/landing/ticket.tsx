@@ -8,7 +8,7 @@ import { HotelPhoto, ProvinceOptions, hotelHref, searchHref, type LandingData } 
 const font = Chakra_Petch({ subsets: ['thai', 'latin'], weight: ['400', '500', '600', '700'], display: 'swap', preload: false });
 
 const INPUT = 'box-border h-[52px] w-full rounded-none border-0 border-b-2 border-dashed border-[#9ca3af] bg-transparent p-0 font-semibold tracking-normal text-[#111827]';
-const LABEL = 'flex min-w-0 flex-col gap-1 text-xs tracking-[0.12em] text-[#4b5563]';
+const LABEL = 'flex min-w-0 flex-col gap-1 text-[13px] text-[#4b5563]';
 const BARCODE = 'repeating-linear-gradient(90deg, #111827 0 3px, transparent 3px 6px, #111827 6px 7px, transparent 7px 12px, #111827 12px 16px, transparent 16px 19px)';
 const H2 = 'text-[clamp(28px,3.6vw,48px)] leading-[1.3] font-bold';
 
@@ -23,25 +23,18 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
       <section className="bg-[#0f3d3a] pb-36 text-white">
         <div className="mx-auto max-w-[1200px] px-4 md:px-6">{notice}</div>
         <div data-reveal-group="up" className="mx-auto flex max-w-[1200px] flex-col items-center gap-5 px-4 pt-12 text-center md:px-6 md:pt-16">
-          <h1 className="flex flex-col items-center gap-5">
-            <span className="text-[15px] tracking-[0.14em] text-[#f2b33d]">โรงแรมเซล · โรงแรมพนักงานขาย</span>
-            <span className="text-[clamp(40px,7vw,100px)] leading-[1.2] font-bold tracking-[-0.01em]">
-              ตั๋วใบเดียว
-              <br />
-              ถึงห้องพักคืนนี้
-            </span>
+          <h1 className="text-[clamp(32px,5vw,68px)] leading-[1.25] font-bold">
+            โรงแรมสำหรับเซลและพนักงานขาย <br className="hidden md:block" />
+            จองง่าย เบิกบริษัทได้
           </h1>
-          <p className="max-w-[560px] text-lg leading-[1.65] text-[#d6e6e3]">กรอกปลายทางกับวันที่ แล้วเลือกโรงแรม ราคารวม VAT จ่ายด้วย PromptPay ขอใบกำกับภาษีไปเบิกบริษัทได้</p>
+          <p className="max-w-[560px] text-lg leading-[1.65] text-[#d6e6e3]">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
         </div>
       </section>
 
       <form method="get" action="/stay" className="landing-drop relative mx-auto -mt-24 max-w-[1040px] px-4 md:-rotate-[1.5deg] md:px-6">
         <div className="flex flex-wrap rounded-3xl bg-white shadow-[0_40px_70px_-40px_rgb(15_61_58/0.7)]">
           <div className="flex min-w-0 flex-[3_1_480px] flex-col gap-6 p-6 md:p-8">
-            <div className="flex justify-between gap-4 text-[13px] tracking-[0.14em] text-[#4b5563]">
-              <span>BOARDING PASS · ที่พัก</span>
-              <span aria-hidden="true">HFC</span>
-            </div>
+            <p className="text-[15px] font-semibold text-[#4b5563]">ค้นหาที่พัก</p>
             <div className="grid grid-cols-2 gap-x-7 gap-y-5 sm:grid-cols-[1.4fr_1fr_1fr_0.6fr]">
               <label className={`${LABEL} col-span-2 sm:col-span-1`}>
                 ปลายทาง
@@ -68,7 +61,7 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
             <span aria-hidden="true" className="absolute -bottom-3.5 -left-[15px] hidden size-7 rounded-full bg-[#f3f5f7] md:block" />
             <div aria-hidden="true" className="h-16" style={{ background: BARCODE }} />
             <button type="submit" className="min-h-[60px] cursor-pointer rounded-xl bg-[#f2b33d] text-lg font-bold text-[#111827] hover:bg-[#e0a021]">
-              ค้นหาโรงแรม →
+              ค้นหาโรงแรม
             </button>
           </div>
         </div>
@@ -86,8 +79,8 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
         <ul data-reveal-group="up" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {LANDING_POINTS.map((point, index) => (
             <li key={point.title} className="flex flex-col gap-2.5 rounded-[20px] border border-dashed border-[#9ca3af] bg-white p-6">
-              <span aria-hidden="true" className="num text-[13px] font-semibold tracking-[0.14em] text-[#0f766e]">
-                NO. {String(index + 1).padStart(2, '0')}
+              <span aria-hidden="true" className="num text-sm font-semibold text-[#0f766e]">
+                {index + 1}
               </span>
               <h3 className="text-xl leading-[1.35] font-bold">{point.title}</h3>
               <p className="text-[15px] leading-[1.7] text-[#4b5563]">{point.text}</p>
@@ -121,7 +114,7 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
               ที่พักราคาประหยัดสำหรับเซล
             </h2>
             <Link href={searchHref(stayQuery)} className="inline-flex min-h-11 items-center font-semibold text-[#0f766e] hover:text-[#0b4f4a]">
-              ดูโรงแรมทั้งหมด →
+              ดูโรงแรมทั้งหมด
             </Link>
           </div>
           <ul data-reveal-group="up" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,8 +147,8 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
         <ol data-reveal-group="left" className="grid overflow-hidden rounded-[20px] bg-white md:grid-cols-3">
           {LANDING_STEPS.map((step, index) => (
             <li key={step.title} className="flex flex-col gap-2 border-dashed border-[#9ca3af] p-6 not-first:border-t-2 md:not-first:border-t-0 md:not-first:border-l-2">
-              <span aria-hidden="true" className="num text-[13px] font-semibold tracking-[0.14em] text-[#0f766e]">
-                STEP {index + 1}
+              <span aria-hidden="true" className="num text-sm font-semibold text-[#0f766e]">
+                ขั้นที่ {index + 1}
               </span>
               <h3 className="text-xl font-bold">{step.title}</h3>
               <p className="text-[15px] leading-[1.7] text-[#4b5563]">{step.text}</p>
@@ -167,7 +160,7 @@ export function TicketLanding({ hotelCount, provinceCount, topProvinces, hotels,
       <section aria-labelledby="ticket-company" className="mx-auto max-w-[1200px] px-4 pt-20 md:px-6">
         <div data-reveal="zoom" className="flex flex-wrap items-center gap-x-16 gap-y-8 rounded-3xl bg-[#0f3d3a] p-8 text-white md:p-16">
           <div className="flex flex-[2_1_420px] flex-col gap-4">
-            <p className="text-sm tracking-[0.14em] text-[#f2b33d]">สำหรับบริษัท</p>
+            <p className="text-sm text-[#f2b33d]">สำหรับบริษัท</p>
             <h2 id="ticket-company" className="text-[clamp(28px,3.8vw,52px)] leading-[1.3] font-bold">
               สำหรับบริษัทที่มีทีมขายเดินทางประจำ
             </h2>

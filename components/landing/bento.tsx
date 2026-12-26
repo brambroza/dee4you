@@ -27,33 +27,27 @@ export function BentoLanding({ hotelCount, provinceCount, topProvinces, hotels, 
         {notice}
 
         <section className="flex flex-wrap gap-4">
-          <div data-reveal="zoom" className={`${TILE} flex min-h-[320px] min-w-0 flex-[2_1_520px] flex-col gap-5 bg-white p-7 md:min-h-[520px] md:p-14`}>
-            <h1 className="flex grow flex-col items-start justify-between gap-10">
-              <span className="rounded-full bg-[#e6f0fa] px-4 py-1.5 text-sm font-medium text-[#164a85]">โรงแรมเซล · โรงแรมพนักงานขาย</span>
-              <span className="text-[clamp(40px,6.2vw,92px)] leading-[1.2] font-bold tracking-[-0.02em]">
-                จอง จ่าย เบิก
-                <br />
-                ครบในที่เดียว
-              </span>
+          <div data-reveal="zoom" className={`${TILE} flex min-h-[320px] min-w-0 flex-[2_1_520px] flex-col justify-end gap-5 bg-white p-7 md:min-h-[520px] md:p-14`}>
+            <h1 className="text-[clamp(32px,4.6vw,64px)] leading-[1.25] font-bold tracking-[-0.01em]">
+              โรงแรมสำหรับเซลและพนักงานขาย <br className="hidden md:block" />
+              จองง่าย เบิกบริษัทได้
             </h1>
-            <div className="flex flex-col">
-              <p className="max-w-[520px] text-lg leading-[1.7] text-[#3a4658]">โรงแรมสำหรับเซลและพนักงานขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
-            </div>
+            <p className="max-w-[520px] text-lg leading-[1.7] text-[#3a4658]">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
           </div>
           <div data-reveal="zoom" data-reveal-delay={0.1} className="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
             <div className={`${TILE} relative min-h-[240px] grow overflow-hidden bg-[#cfe4f7]`}>
               {cover ? <HotelPhoto image={cover.image} className="absolute inset-0 h-full w-full" /> : null}
               {cover ? (
                 <Link href={hotelHref(cover.slug, stayQuery)} className="absolute right-3 bottom-3 left-3 rounded-2xl bg-white px-4 py-3 text-[15px] font-semibold text-[#101826] hover:text-[#1d5fa8]">
-                  {cover.name} →
+                  {cover.name}
                 </Link>
               ) : null}
             </div>
             <div className={`${TILE} flex items-center justify-between gap-4 bg-[#1d5fa8] px-7 py-6 text-white`}>
               <span className="text-[17px] leading-[1.5]">
-                ราคาที่เห็น
+                ราคาต่อห้อง
                 <br />
-                คือราคาที่จ่าย
+                ต่อคืน
               </span>
               <strong className="text-[34px] leading-[1.2] font-bold whitespace-nowrap">รวม VAT</strong>
             </div>
@@ -80,7 +74,7 @@ export function BentoLanding({ hotelCount, provinceCount, topProvinces, hotels, 
             <input name="guests" type="number" min={1} max={20} defaultValue={stay.guests} className={INPUT} />
           </label>
           <button type="submit" className="min-h-[68px] flex-[1_1_180px] cursor-pointer rounded-[22px] bg-[#101826] text-lg font-semibold text-white hover:bg-[#1d5fa8]">
-            ค้นหาโรงแรม →
+            ค้นหาโรงแรม
           </button>
         </form>
 
@@ -131,7 +125,7 @@ export function BentoLanding({ hotelCount, provinceCount, topProvinces, hotels, 
                 ที่พักราคาประหยัดสำหรับเซล
               </h2>
               <Link href={searchHref(stayQuery)} className="inline-flex min-h-11 items-center font-semibold text-[#1d5fa8] hover:text-[#164a85]">
-                ดูโรงแรมทั้งหมด →
+                ดูโรงแรมทั้งหมด
               </Link>
             </div>
             <ul data-reveal-group="up" className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -182,10 +176,7 @@ export function BentoLanding({ hotelCount, provinceCount, topProvinces, hotels, 
             </h2>
             <p className="max-w-[540px] text-[17px] leading-[1.7]">กำหนดวงเงินค่าที่พักของพนักงานขายแต่ละกลุ่ม ดูการจองของทั้งทีมในที่เดียว และให้พนักงานเช็คอิน เช็คเอาท์ผ่านมือถือ</p>
           </div>
-          <Link href="/login" className={`${TILE} flex min-h-[200px] flex-[1_1_300px] flex-col justify-between gap-6 bg-[#101826] p-8 text-white hover:bg-[#1c2a40] hover:text-white`}>
-            <span aria-hidden="true" className="self-end text-[56px] leading-none">
-              →
-            </span>
+          <Link href="/login" className={`${TILE} flex min-h-[200px] flex-[1_1_300px] flex-col justify-end gap-6 bg-[#101826] p-8 text-white hover:bg-[#1c2a40] hover:text-white`}>
             <span className="text-[26px] leading-[1.35] font-semibold">
               พนักงานบริษัท
               <br />

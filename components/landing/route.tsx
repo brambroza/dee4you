@@ -12,7 +12,7 @@ const LABEL = 'flex min-w-0 flex-col gap-1.5 text-[13px] text-[#55607a]';
 const ROUTE = 'M40 190 C 200 30, 340 230, 520 120 S 820 30, 960 140 S 1120 200, 1160 80';
 
 /**
- * Landing page design "Route": a sales trip drawn as a line through the
+ * Landing page design "Route": a line drawn across the page above the
  * provinces with the most hotels. Orange on a pale blue-white ground.
  * @param props data shared by every landing page design
  */
@@ -24,15 +24,11 @@ export function RouteLanding({ hotelCount, provinceCount, topProvinces, hotels, 
 
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-16 gap-y-10 px-4 pt-10 md:px-6 md:pt-14">
         <div data-reveal-group="up" className="flex min-w-0 flex-[3_1_480px] flex-col gap-6">
-          <h1 className="flex flex-col items-start gap-5">
-            <span className="self-start rounded-full border border-[#c5ccda] px-3.5 py-1.5 text-sm font-medium text-[#3e566e]">โรงแรมเซล · โรงแรมพนักงานขาย</span>
-            <span className="text-[clamp(36px,5vw,68px)] leading-[1.2] font-bold tracking-[-0.02em]">
-              หนึ่งทริป หลายเมือง
-              <br />
-              <span className="text-[#c2410c]">ที่พักพร้อมทุกคืน</span>
-            </span>
+          <h1 className="text-[clamp(32px,4.2vw,56px)] leading-[1.25] font-bold tracking-[-0.01em]">
+            โรงแรมสำหรับเซลและพนักงานขาย <br className="hidden md:block" />
+            จองง่าย เบิกบริษัทได้
           </h1>
-          <p className="max-w-[520px] text-[19px] leading-[1.65] text-[#3e566e]">วิ่งพบลูกค้าจังหวัดไหน ก็จองที่พักได้จากที่เดียว ราคารวม VAT จ่ายด้วย PromptPay และขอใบกำกับภาษีไปเบิกบริษัทได้</p>
+          <p className="max-w-[520px] text-[19px] leading-[1.65] text-[#3e566e]">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
         </div>
         <form method="get" action="/stay" data-reveal="zoom" className="flex min-w-0 flex-[2_1_340px] flex-wrap gap-3.5 rounded-3xl border border-[#dfe3ec] bg-white p-5 shadow-[0_30px_60px_-40px_rgb(22_32_46/0.5)] md:p-7">
           <label className={`${LABEL} basis-full`}>
@@ -73,18 +69,18 @@ export function RouteLanding({ hotelCount, provinceCount, topProvinces, hotels, 
         </svg>
         <ul data-reveal-group="up" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <li className="flex flex-col gap-1 rounded-2xl border border-dashed border-[#8b93a5] p-5">
-            <span className="text-[13px] font-semibold tracking-[0.06em] text-[#55607a]">เริ่มต้นทริป</span>
+            <span className="text-[13px] font-semibold tracking-[0.06em] text-[#55607a]">ทั้งระบบ</span>
             <strong className="num text-[22px] leading-[1.4]">
               {hotelCount} ที่พัก ใน {provinceCount} จังหวัด
             </strong>
-            <span className="text-sm text-[#55607a]">เลือกจังหวัดและวันที่ของแต่ละคืน</span>
+            <span className="text-sm text-[#55607a]">เลือกจังหวัดและวันที่ในช่องค้นหา</span>
           </li>
           {stops.map((stop, index) => (
             <li key={stop.id}>
               <Link href={searchHref(stayQuery, stop.id)} className="lift flex h-full flex-col gap-1 rounded-2xl border border-[#dfe3ec] bg-white p-5 text-[#16202e] hover:border-[#c2410c] hover:text-[#16202e]">
-                <span className="text-[13px] font-semibold tracking-[0.06em] text-[#c2410c]">จุดแวะยอดนิยม {index + 1}</span>
+                <span className="text-[13px] font-semibold tracking-[0.06em] text-[#c2410c]">ที่พักมากเป็นอันดับ {index + 1}</span>
                 <strong className="text-[22px] leading-[1.4]">โรงแรม{stop.name}</strong>
-                <span className="num text-sm text-[#55607a]">{stop.count} แห่ง ดูที่พัก →</span>
+                <span className="num text-sm text-[#55607a]">{stop.count} แห่ง</span>
               </Link>
             </li>
           ))}
@@ -131,7 +127,7 @@ export function RouteLanding({ hotelCount, provinceCount, topProvinces, hotels, 
               ที่พักราคาประหยัดสำหรับเซล
             </h2>
             <Link href={searchHref(stayQuery)} className="inline-flex min-h-11 items-center font-semibold text-[#c2410c] hover:text-[#8f2f08]">
-              ดูโรงแรมทั้งหมด →
+              ดูโรงแรมทั้งหมด
             </Link>
           </div>
           <ul data-reveal-group="up" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

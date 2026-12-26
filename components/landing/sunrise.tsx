@@ -28,15 +28,11 @@ export function SunriseLanding({ hotelCount, provinceCount, topProvinces, hotels
 
       <section className="relative px-4 pt-10 text-center md:px-6 md:pt-14">
         <div data-reveal-group="up" className="relative z-10 mx-auto flex max-w-[1000px] flex-col items-center gap-5">
-          <h1 className="flex flex-col items-center gap-5">
-            <span className="rounded-full bg-white px-4 py-1.5 text-sm text-[#3b3366]">โรงแรมเซล · โรงแรมพนักงานขาย</span>
-            <span className="text-[clamp(40px,7.4vw,108px)] leading-[1.22] font-semibold tracking-[-0.02em]">
-              ตื่นเช้าในเมืองใหม่
-              <br />
-              พร้อมพบลูกค้า
-            </span>
+          <h1 className="text-[clamp(32px,5vw,68px)] leading-[1.28] font-semibold tracking-[-0.01em]">
+            โรงแรมสำหรับเซลและพนักงานขาย <br className="hidden md:block" />
+            จองง่าย เบิกบริษัทได้
           </h1>
-          <p className="max-w-[560px] text-lg leading-[1.7] font-light text-[#3b3366]">จองที่พักระหว่างทริปขาย ราคารวม VAT จ่ายด้วย PromptPay และขอใบกำกับภาษีไปเบิกบริษัทได้</p>
+          <p className="max-w-[560px] text-lg leading-[1.7] font-light text-[#3b3366]">ที่พักสำหรับทีมขายที่เดินทางพบลูกค้าทั่วประเทศ ราคารวม VAT ชำระด้วย PromptPay และขอใบกำกับภาษีได้</p>
         </div>
         <div aria-hidden="true" className="relative -mx-4 mt-6 h-[220px] overflow-hidden border-b-2 border-[#1d1640] md:-mx-6 md:h-[300px]">
           <span className="landing-ring absolute top-[-90px] left-1/2 size-[960px] -translate-x-1/2 rounded-full border border-[#c9c0f0]" />
@@ -115,7 +111,7 @@ export function SunriseLanding({ hotelCount, provinceCount, topProvinces, hotels
               ที่พักราคาประหยัดสำหรับเซล
             </h2>
             <Link href={searchHref(stayQuery)} className="inline-flex min-h-11 items-center font-medium text-[#4a2fc0] hover:text-[#1d1640]">
-              ดูโรงแรมทั้งหมด →
+              ดูโรงแรมทั้งหมด
             </Link>
           </div>
           <ul data-reveal-group="up" className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
